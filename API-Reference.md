@@ -10,6 +10,9 @@ Our API applies the anatomy of a Falsk route in two parts
 * The function runs and returns [JSON-encoded](JSON-encoded) responses, specific [HTTP](HTTP) response codes, authentication, and nouns. 
 *  It can also return anything represented as text (e.g., XML, HTML, YAML, plain text, or almost anything else).
 
+You can utilize this API in development mode to test all the endpoints; the API key obtained to authenticate the requests determines whether the request is in development or production mode. 
+
+
 # Authentication
 
 # Connected Accounts
