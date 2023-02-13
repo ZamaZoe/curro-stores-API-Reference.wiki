@@ -21,9 +21,7 @@ The Kurro API differs for every account as we release new [versions](https://kur
 # Authentication
 
 [API Keys](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/Kurro-Docs/_edit)
-> JWT VS. ACCESS TOKEN?
-An "access token" is any piece of information that a client can use to authenticate. In this API, we use JWTs. Therefore you can say that the JWT and the access token are the same!
-
+> 
 # Connected Accounts
 
 # Errors
