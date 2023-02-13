@@ -24,7 +24,7 @@ Kurro API uses [JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) to aut
 In the JWT, our API will store the user ID; the client then keeps the JWT and sends it to the API on every request. The API treats requests that include a JWT as "logged in." 
 
 
-
+![Example](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/example.png)
 
 This API uses [JWT's](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTS) to authenticate users. 
 
