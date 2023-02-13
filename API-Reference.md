@@ -6,7 +6,7 @@ Kurro  API is a store resource archetype organized around REST with Flask and Py
 * Add user authentication to the client apps using the API. 
 
 Our API applies the anatomy of a Flask route in two parts: 
-* the endpoint decorator `@app.get("/store")`, which registers the route's endpoint with Flask. That's the `/store` bit. 
+* the endpoint decorator `@app.get("/store")` registers the route's endpoint with Flask. That's the `/store` bit. 
 * Then, the function runs and returns [JSON-encoded](JSON-encoded) responses, specific [HTTP](HTTP) response codes, authentication, and nouns. 
 *  It can also return anything represented as text (e.g., XML, HTML, YAML, plain text, or almost anything else).
 
@@ -17,8 +17,6 @@ The Kurro API doesn't support bulk updates. You can work on only one object per 
 The Kurro API differs for every account as we release new [versions](https://kurro.com/docs/api#versioning) and tailor functionality. You can log in to see docs customized to your API version with your test key and data.
 
 > ### Here is the link to access our [BASE URL](https://api.kurro.com) 
-
-
 
 # Authentication
 
