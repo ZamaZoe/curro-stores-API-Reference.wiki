@@ -21,7 +21,7 @@ The Kurro API differs for every account as we release new [versions](https://kur
 # Authentication
 
 [API Keys](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/Kurro-Docs/_edit)
-> 
+> ![JWT vs. ACCESS TOKEN?](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/access%20token.jpeg)
 # Connected Accounts
 
 # Errors
