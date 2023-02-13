@@ -6,7 +6,7 @@ Zurro  API is a store resource archetype organized around REST with Flask and Py
 * Add user authentication to the client apps using the API. 
 
 Our API applies the anatomy of a Falsk route in two parts 
-* the endpoint decorator `@app.get("/store")` registers the route's endpoint with Flask. That's the `/store` bit. 
+* the endpoint decorator `@app.get("/store")`, which registers the route's endpoint with Flask. That's the `/store` bit. 
 * The function runs and returns `JSON-encoded` responses, specific HTTP response codes, authentication, and nouns. 
 *  It can also return anything represented as text (e.g., XML, HTML, YAML, plain text, or almost anything else).
 
