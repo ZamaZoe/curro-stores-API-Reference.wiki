@@ -20,6 +20,8 @@ The Kurro API differs for every account as we release new [versions](https://kur
 
 # Authentication
 
+[API Keys](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/Kurro-Docs/_edit)
+
 # Connected Accounts
 
 # Errors
