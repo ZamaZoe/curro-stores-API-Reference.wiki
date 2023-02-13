@@ -1,5 +1,5 @@
 # Introduction
-Zurro  API is a store resource archetype organized around REST with Flask and Python; it has consistent, intuitive, and predictable resource-oriented URLs, allowing clients to perform the following operations: 
+Kurro  API is a store resource archetype organized around REST with Flask and Python; it has consistent, intuitive, and predictable resource-oriented URLs, allowing clients to perform the following operations: 
 * Create and retrieve information about stores.
 * Create, retrieve, search for, update, and delete items in those stores.
 * Create tags, link them to items, and search for them with specific tags.
@@ -12,9 +12,9 @@ Our API applies the anatomy of a Falsk route in two parts
 
 You can utilize this API in development mode to test all the endpoints; the API key obtained to authenticate the requests determines whether the request is in development or production mode. 
 
-The Zurro API doesn't support bulk updates. You can work on only one object per request.
+The Kurro API doesn't support bulk updates. You can work on only one object per request.
 
-The Zurro API differs for every account as we release new [versions](https://zurro.com/docs/api#versioning) and tailor functionality. You can log in to see docs customized to your API version with your test key and data.
+The Kurro API differs for every account as we release new [versions](https://kurro.com/docs/api#versioning) and tailor functionality. You can log in to see docs customized to your API version with your test key and data.
 
 
 # Authentication
