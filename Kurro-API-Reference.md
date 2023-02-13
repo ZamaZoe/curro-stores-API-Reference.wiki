@@ -21,7 +21,7 @@ The Kurro API differs for every account as we release new [versions](https://kur
 # Authentication
 Kurro API uses [JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) to authenticate requests. The Flask app signs the JWTs through its signature using the secret key (the username and password), proving that it generated them. 
 
-In the JWT, our API will store the user ID; the client then keeps the JWT and sends it to the API on every request. The API treats requests that include a JWT as "logged in." 
+In the JWT, our API stores the user ID; the client then keeps the JWT and sends it to the API on every request. The API treats requests that include a JWT as "logged in."
 
 
 ![Example](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/example.png)
