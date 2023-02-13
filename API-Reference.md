@@ -16,8 +16,8 @@ The Kurro API doesn't support bulk updates. You can work on only one object per 
 
 The Kurro API differs for every account as we release new [versions](https://kurro.com/docs/api#versioning) and tailor functionality. You can log in to see docs customized to your API version with your test key and data.
 
-#### Here is the link to access our [BASE URL](https://api.kurro.com) 
-![BASE URL](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/BASE%20URL1.png)
+##### Here is the link to access our [BASE URL](https://api.kurro.com) 
+
 
 
 # Authentication
