@@ -50,6 +50,11 @@ To avoid re-authentication when the JWT expires, our API provides users with two
 
 ![access and refresh token](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/authentication3.jpeg)
 
+### For a client, the authentication is a three-step process:
+1. Send the access token they've got stored (whether fresh or not).
+2. If API responds with a 401 unauthorized, use the refresh token to get a new access token and try again. Now you've got a new non-fresh token.
+3. If the API responds with another 401 unauthorized
+
 The important thing here is token freshness.
  * A **fresh access token** is given to users immediately after logging in.
  * A **non-fresh access token** is given to users when they use their refresh token.
