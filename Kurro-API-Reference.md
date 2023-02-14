@@ -43,7 +43,6 @@ response: `status: 200 OK`
     `"access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNjc2MzcyMDUyLCJqdGkiOiJhODBjNTRiMy0yNDdhLTRhNmQtYjY1ZS1iYTAwNjUwOTJjMzIiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoxNSwibmJmIjoxNjc2MzcyMDUyLCJleHAiOjE2NzYzNzI5NTIsImlzX2FkbWluIjpmYWxzZX0.MgZH138v7wIE87ecghvKr033btqBMvWCiGhfPxSazWU",}`
 
 
-
 ### Token Refreshing
 
 To avoid re-authentication when the JWT expires, our API provides users with two tokens at login: an [access token]( [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) ) that they can use to access the endpoints and a [refresh token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/refresh-token) that they can use to gain a new access token without having to provide their username and password all over again, see an example below:
@@ -51,20 +50,22 @@ To avoid re-authentication when the JWT expires, our API provides users with two
 ![access and refresh token](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/authentication3.jpeg)
 
 ### For a client, the authentication is a three-step process:
-1. Send the access token they've got stored (whether fresh or not).
-2. If API responds with a 401 unauthorized, use the refresh token to get a new access token and try again. Now you've got a new non-fresh token.
-3. If the API responds with another 401 unauthorized
+1. Send the access token they've stored (whether fresh or not).
+2. If API responds with a 401 unauthorized, use the refresh token to get a new access token and try again to get a non-fresh token.
+3. If the API responds with another 401 unauthorized, ask the user to log in again to get a fresh access token. 
 
-The important thing here is token freshness.
- * A **fresh access token** is given to users immediately after logging in.
- * A **non-fresh access token** is given to users when they use their refresh token.
+### Note: The token freshness plays an important role:
+
+ *   A  **fresh access token** is given to users immediately after logging in.
+ * A **non-fresh access token** is provided to users when they continue to use their refresh token.
+
 ### Conclusion
 
-All API requests must be made over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail
+Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail.
 
-There's a lot more information about JWTs here: https://jwt.io/introduction. This includes information such as:
+There's a lot more information about JWTs here: https://jwt.io/introduction. That includes information such as:
 
-What is stored inside a JWT?
+What is the content inside a JWT?
 Are JWTs secure?
 
 # Connected Accounts
