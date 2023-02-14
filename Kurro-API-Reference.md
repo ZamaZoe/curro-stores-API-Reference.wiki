@@ -31,6 +31,11 @@ The important thing here is token freshness.
 
 All API requests must be made over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail
 
+There's a lot more information about JWTs here: https://jwt.io/introduction. This includes information such as:
+
+What is stored inside a JWT?
+Are JWTs secure?
+
 # Do not forget to include the example of the access token refresh and secret key
 
 This API uses [JWT's](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTS) to authenticate users. 
