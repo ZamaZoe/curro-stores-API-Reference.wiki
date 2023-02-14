@@ -29,8 +29,9 @@ The important thing here is token freshness.
  * A **fresh access token** is given to users immediately after logging in.
  * A **non-fresh access token** is given to users when they use their refresh token.
 
+All API requests must be made over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail
 
-![Example](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/example.png)
+# Do not forget to include the example of the access token refresh and secret key
 
 This API uses [JWT's](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTS) to authenticate users. 
 
