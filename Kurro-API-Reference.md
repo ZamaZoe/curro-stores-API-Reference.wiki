@@ -21,9 +21,10 @@ The Kurro API differs for every account as we release new [versions](https://kur
 # Authentication
 Kurro API uses [JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) to authenticate requests. The Flask app signs the JWTs through its signature using the secret key (the username and password), then the API validates the login information, generates the JWT, and sends the [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) to the client. The API decodes the generated access token and determines which mode this app will use, see an example below: 
 
-![An example of a secret key](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/jwts1.png)
+`    app.config["JWT_SECRET_KEY"] = "zamazoe"`
+`    jwt = JWTManager(app)`
  
-### Client-side ([requestBody&response](https://ladivinefreelancewriters.wordpress.com/2022/11/15/api-overview-2/)):
+##### Client-side ([requestBody&response](https://ladivinefreelancewriters.wordpress.com/2022/11/15/api-overview-2/)):
 
 `{
  "username": "zamazoe6",
