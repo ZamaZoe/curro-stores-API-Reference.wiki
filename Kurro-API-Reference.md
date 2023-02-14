@@ -40,6 +40,8 @@ response:
 
 In the JWT, our API stores the user ID; the client then keeps the JWT([access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token)) and sends it to the API on every request. The API treats requests that include a JWT as "logged in."
 
+### Token Refreshing
+
 To avoid re-authentication when the JWT expires, our API provides users with two tokens at login: an [access token]( [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) ) that they can use to access the endpoints and a [refresh token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/refresh-token) that they can use to gain a new access token without having to provide their username and password all over again, see an example below:
 
 ![access and refresh token](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/authentication3.jpeg)
@@ -47,6 +49,7 @@ To avoid re-authentication when the JWT expires, our API provides users with two
 The important thing here is token freshness.
  * A **fresh access token** is given to users immediately after logging in.
  * A **non-fresh access token** is given to users when they use their refresh token.
+### Conclusion
 
 All API requests must be made over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail
 
