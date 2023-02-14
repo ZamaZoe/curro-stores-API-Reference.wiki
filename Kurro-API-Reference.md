@@ -19,9 +19,9 @@ The Kurro API differs for every account as we release new [versions](https://kur
 > ### Here is the link to access our [BASE URL](https://api.kurro.com) 
 
 # Authentication
-Kurro API uses [JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) to authenticate requests. The Flask app signs the JWTs through its signature using the secret key (the username and password), then the API validates the login information, generates the JWT, and sends the access token to the client. The API decodes the generated access token and determines which mode this app will use.
+Kurro API uses [JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) to authenticate requests. The Flask app signs the JWTs through its signature using the secret key (the username and password), then the API validates the login information, generates the JWT, and sends the [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) to the client. The API decodes the generated access token and determines which mode this app will use.
 
-In the JWT, our API stores the user ID; the client then keeps the JWT(access token) and sends it to the API on every request. The API treats requests that include a JWT as "logged in."
+In the JWT, our API stores the user ID; the client then keeps the JWT([access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token)) and sends it to the API on every request. The API treats requests that include a JWT as "logged in."
 
 To avoid re-authentication when the JWT expires, our API provides users with two tokens at login: an access token that they can use to access the endpoints and a refresh token that they can use to gain a new access token without having to provide their username and password all over again. 
 
