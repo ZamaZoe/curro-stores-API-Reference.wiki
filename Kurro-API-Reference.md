@@ -24,13 +24,20 @@ Kurro API uses [JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) to aut
 ![An example of a secret key](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/jwts1.png)
  
 ### Client-side ([requestBody&response](https://ladivinefreelancewriters.wordpress.com/2022/11/15/api-overview-2/)):
-![generated access token](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/authentication3.jpeg) 
+`{
+ "username": "zamazoe6",
+ "password": "1234"
+}
+`
+response: 
+`{`
+    `"access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNjc2MzcyMDUyLCJqdGkiOiJhODBjNTRiMy0yNDdhLTRhNmQtYjY1ZS1iYTAwNjUwOTJjMzIiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoxNSwibmJmIjoxNjc2MzcyMDUyLCJleHAiOjE2NzYzNzI5NTIsImlzX2FkbWluIjpmYWxzZX0.MgZH138v7wIE87ecghvKr033btqBMvWCiGhfPxSazWU",}`
 
 In the JWT, our API stores the user ID; the client then keeps the JWT([access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token)) and sends it to the API on every request. The API treats requests that include a JWT as "logged in."
 
 To avoid re-authentication when the JWT expires, our API provides users with two tokens at login: an [access token]( [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) ) that they can use to access the endpoints and a [refresh token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/refresh-token) that they can use to gain a new access token without having to provide their username and password all over again, see an example below:
 
-![access and refresh token](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/authentication5.jpeg)
+![access and refresh token](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/authentication3.jpeg)
 
 The important thing here is token freshness.
  * A **fresh access token** is given to users immediately after logging in.
