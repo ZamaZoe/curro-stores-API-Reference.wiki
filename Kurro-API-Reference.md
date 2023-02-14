@@ -43,12 +43,6 @@ There's a lot more information about JWTs here: https://jwt.io/introduction. Thi
 What is stored inside a JWT?
 Are JWTs secure?
 
-# Do not forget to include the example of the access token refresh and secret key
-
-This API uses [JWT's](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTS) to authenticate users. 
-
-[API Keys](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/Kurro-Docs/_edit)
-> ![JWT vs. ACCESS TOKEN?](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/access%20token.jpeg)
 # Connected Accounts
 
 # Errors
