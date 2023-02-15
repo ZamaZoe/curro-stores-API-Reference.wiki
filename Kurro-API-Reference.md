@@ -71,6 +71,11 @@ Are JWTs secure?
 # Connected Accounts
 
 # Errors
+Flask-Smorest uses flask_smorest.abort to return error responses instead of manually returning the error JSON and error code.
+
+
+
+
 
 # Expanding Responses
 
