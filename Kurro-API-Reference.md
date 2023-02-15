@@ -71,16 +71,36 @@ Are JWTs secure?
 # Connected Accounts
 
 # Errors
-Flask-Smorest uses flask_smorest.abort to return error responses instead of manually returning the error JSON and error code.
+Kurro uses the decorated blueprints HTTP response codes to indicate the success status; the Flask_smorest.abort function to abort a request with an HTTP error code to display the failure of an API request. That helps write tailored messages and includes a bit of extra information. 
+
+### Examples: 
+`@app.get("/store/<string:store_id>")`
+`def get_store(store_id):`
+    `try:`
+        `return stores[store_id]`
+    `except KeyError:`
+        `abort(404, message="Store not found.")`
 
 
-
+`@app.get("/item/<string:item_id>")`
+`def get_item(item_id):`
+    `try:`
+        `return items[item_id]`
+    `except KeyError:`
+        `abort(404, message="Item not found.")`
 
 
 # Expanding Responses
 
-# Idempontent Requests
 
+
+# Idempontent Requests
+Updating models with SQLAlchemy
+A frequent operation in REST APIs is the "upsert", or "update or insert".
+
+This is an idempotent operation where we send the data we want the API to store. If the data identifier already exists, an update is done. If it doesn't, it is created.
+
+This idempotency is frequently seen with PUT requests. You can see it in action here:
 # Metadata
 
 # Pagination
