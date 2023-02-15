@@ -1,5 +1,5 @@
 # Introduction
-Kurro  API is a store resource archetype organized around REST with Flask and Python; it has consistent, intuitive, and predictable resource-oriented URLs, which makes interacting with them more natural; accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies,  allowing clients to perform the following operations: 
+Kurro API is a store resource archetype organized around** REST** with Flask-Smorest and Python; it has consistent, intuitive, and predictable resource-oriented URLs, which makes interacting with them more natural; accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies,  allowing clients to perform the following operations: 
 * Create and retrieve information about stores.
 * Create, retrieve, search for, update, and delete items in those stores.
 * Create tags, link them to items, and search for them with specific tags.
