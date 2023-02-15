@@ -93,6 +93,8 @@ Kurro uses standard HTTP response status codes to indicate the success or failur
 Codes in the 2xx range indicate success, while Codes in the 4xx indicate an error that failed given the information provided (e.g., a required parameter was omitted, a charge failed, etc.). Codes in the 5xx range indicate an error with Kurro's servers (these are rare).
 Some 4xx errors that could be handled programmatically (e.g., a card is [declined](https://stripe.com/docs/declines)) include an [error code](https://stripe.com/docs/error-codes) that briefly explains the error reported.
 
+![HTTP status code summary](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/Presentation%2012.png)
+
 
 # Expanding Responses
 
