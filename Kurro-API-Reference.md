@@ -54,6 +54,9 @@ To avoid re-authentication when the JWT expires, our API provides users with two
 2. If API responds with a 401 unauthorized, use the refresh token to get a new access token and try again to get a non-fresh token.
 3. If the API responds with another 401 unauthorized, ask the user to log in again to get a fresh access token. 
 
+### Further Possible reasons for 401 unauthorized response: 
+
+
 ### Note: The token freshness plays an important role:
 
  *   A  **fresh access token** is given to users immediately after logging in.
@@ -72,7 +75,7 @@ Are JWTs secure?
 
 # Errors
 
-Kurro uses standard HTTP response status codes to indicate the success or failure of an API request; to improve the functioning of the API, Kurro utilizes the abort function from Flask-Smorest to abort a request with an HTTP error code. That helps write tailored messages by including a bit of extra information. 
+Kurro uses standard HTTP response status codes to indicate the success or failure of an API request; to improve the functioning of the API, Kurro also utilizes the abort function from Flask-Smorest to abort a request with an HTTP error code. That helps write tailored messages by including a bit of extra information. 
 
 ### Examples: 
 `@app.get("/store/<string:store_id>")`
