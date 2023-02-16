@@ -56,7 +56,7 @@ To avoid re-authentication when the JWT expires, our API provides users with two
 
 ### Further Possible reasons for 401 unauthorized response: 
 
-![401 Unauthorized](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/401%20unauthorized-401.png)
+
 
 
 ### Note: The token freshness plays an important role:
