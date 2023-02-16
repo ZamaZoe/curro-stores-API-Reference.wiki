@@ -82,7 +82,7 @@ Furthermore, status codes in the 2xx range indicate success or created, while in
 
 Some 4xx errors that could be handled programmatically (e.g., a card is [declined](https://stripe.com/docs/declines)) include an [error code](https://stripe.com/docs/error-codes) that briefly explains the error reported.
 
-![HTTPS Status Code Summary](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/HTTPS%20Status%20Codev.2.png)
+![HTTPS Status Code Summary](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/HTTPS%20Status%20Code.png)
 
 ![401 Unauthorized](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/401-%20unauthorized%20finally%20final.v1.png)
 
