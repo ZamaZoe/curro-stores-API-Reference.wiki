@@ -56,7 +56,7 @@ To avoid re-authentication when the JWT expires, our API provides users with two
 
 ### Further Possible reasons for 401 unauthorized response: 
 
-
+![401 Unauthorized](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/401-%20unauthorized%20finally%20final.png)
 
 
 ### Note: The token freshness plays an important role:
@@ -76,7 +76,7 @@ Are JWTs secure?
 # Connected Accounts
 
 # Errors
-
+### Please revise this !!!
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request; to improve the functioning of the API, Kurro also utilizes the abort function from Flask-Smorest to abort a request with an HTTP error code. That helps write tailored messages by including a bit of extra information. 
 
 ### Examples: 
