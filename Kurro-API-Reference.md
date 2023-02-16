@@ -45,39 +45,22 @@ response: `status: 200 OK`
 
 ### Token Refreshing
 
-To avoid re-authentication when the JWT expires, our API provides users with two tokens at login: an [access token]( [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) ) that they can use to access the endpoints and a [refresh token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/refresh-token) that they can use to gain a new access token without having to provide their username and password all over again, see an example below:
+To avoid re-authentication when the JWT expires, our API provides users with two tokens at login: an [access token]( [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) ) they can use to access the endpoints and a [refresh token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/refresh-token) to gain a new access token without having to provide their username and password all over again, see an example below:
 
 ![access and refresh token](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/authentication3.jpeg)
 
-### For a client, the authentication is a three-step process:
-1. Send the access token they've stored (whether fresh or not).
-2. If API responds with a 401 unauthorized, use the refresh token to get a new access token and try again to get a non-fresh token.
-3. If the API responds with another 401 unauthorized, ask the user to log in again to get a fresh access token. 
-
-### Further Possible reasons for 401 unauthorized response: 
-
-![401 Unauthorized](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/401-%20unauthorized%20finally%20final.png)
-
-
-### Note: The token freshness plays an important role:
-
- *   A  **fresh access token** is given to users immediately after logging in.
+ * A **fresh access token** is given to users immediately after logging in.
  * A **non-fresh access token** is provided to users when they continue to use their refresh token.
 
 ### Conclusion
 
 Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail.
 
-There's a lot more information about JWTs here: https://jwt.io/introduction. That includes information such as:
-
-What is the content inside a JWT?
-Are JWTs secure?
-
 # Connected Accounts
 
 # Errors
 ### Please revise this !!!
-Kurro uses standard HTTP response status codes to indicate the success or failure of an API request; to improve the functioning of the API, Kurro also utilizes the abort function from Flask-Smorest to abort a request with an HTTP error code. That helps write tailored messages by including a bit of extra information. 
+Kurro uses standard HTTP response status codes to indicate the success or failure of an API request; to improve the functioning of the API, Kurro also utilizes the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
 
 ### Examples: 
 `@app.get("/store/<string:store_id>")`
@@ -95,7 +78,8 @@ Kurro uses standard HTTP response status codes to indicate the success or failur
     `except KeyError:`
         `abort(404, message="Item not found.")`
 
-Codes in the 2xx range indicate success, while Codes in the 4xx indicate an error that failed given the information provided (e.g., a required parameter was omitted, a charge failed, etc.). Codes in the 5xx range indicate an error with Kurro's servers (these are rare).
+Furthermore, status codes in the 2xx range indicate success or created, while in the 4xx indicate an error that failed because the user did not provide appropiate information for that specific request (e.g., message="A store with that name already exists." , message="Admin privilege required.", etc.). Status codes in the 5xx range indicate an error with Kurro's servers (e.g message="An error occurred while inserting the item) - these kind of error barley occurs.
+
 Some 4xx errors that could be handled programmatically (e.g., a card is [declined](https://stripe.com/docs/declines)) include an [error code](https://stripe.com/docs/error-codes) that briefly explains the error reported.
 
 ![HTTP status code summary](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/Presentation%2012.png)
