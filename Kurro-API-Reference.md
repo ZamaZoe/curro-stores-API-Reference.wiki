@@ -84,6 +84,7 @@ Some 4xx errors that could be handled programmatically (e.g., a card is [decline
 
 ![HTTPS Status Code Summary](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/HTTPS%20Status%20Codev.2.png)
 
+![401 Unauthorized](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/401-%20unauthorized%20finally%20final.png)
 
 # Expanding Responses
 
