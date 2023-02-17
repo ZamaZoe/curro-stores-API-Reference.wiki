@@ -59,6 +59,7 @@ Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HT
 # Connected Accounts
 
 # Errors
+
 ### Please revise this !!!
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request; to improve the functioning of the API, Kurro also utilizes the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
 
@@ -78,13 +79,20 @@ Kurro uses standard HTTP response status codes to indicate the success or failur
     `except KeyError:`
         `abort(404, message="Item not found.")`
 
-Furthermore, status codes in the 2xx range indicate success or created, while in the 4xx indicate an error that failed because the user did not provide appropiate information for that specific request (e.g., message="A store with that name already exists." , message="Admin privilege required.", etc.). Status codes in the 5xx range indicate an error with Kurro's servers (e.g message="An error occurred while inserting the item) - these kind of error barley occurs.
+Furthermore, status codes in the 2xx range indicate success or created, while in the 4xx indicate an error that failed because the user did not provide appropiate information for that specific request (e.g., message="A store with that name already exists." , message="Admin privilege required.", etc.). Status codes in the 5xx range indicate an error with Kurro's servers (e.g message="An error occurred while inserting the item) - these kind of error barley occurs. 
 
-Some 4xx errors that could be handled programmatically (e.g., a card is [declined](https://stripe.com/docs/declines)) include an [error code](https://stripe.com/docs/error-codes) that briefly explains the error reported.
+## Kurro API HTTP  status Codes 
+
 
 ![HTTPS Status Code Summary](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/HTTPS%20Status%20Code.png)
 
+
+## Error Types
+
+
 ![401 Unauthorized](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/401-%20unauthorized%20finally%20final.png)
+
+## Handling Errors
 
 # Expanding Responses
 
