@@ -96,6 +96,16 @@ Status codes in the 2xx range indicate success or successfully created. In contr
 * Flask-Smorest projects define marshmallow schemas that represent incoming data (for deserialization and validation) and outgoing data (for serialization). It uses these schemas to automatically validate the data and turn Python objects into JSON.
 
 
+### Adding error handling on creating items and stores
+* when we create items and stores, we expect there to be certain items in the JSON body of the request.If those items are missing, the app will return an error 500, which means "Internal Server Error".Instead of that, it's good practice to return an error 400 and a message telling the client what went wrong.
+- Here not only we need to validate data exists,
+- But also what type of data. Price should be a float,
+
+![Error Handling](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/handling%20errors.png)
+  
+   
+
+
 
 # Expanding Responses
 
