@@ -59,9 +59,7 @@ Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HT
 # Connected Accounts
 
 # Errors
-
-### Please revise this !!!
-Kurro uses standard HTTP response status codes to indicate the success or failure of an API request; to improve the functioning of the API, Kurro also utilizes the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
+Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
 
 ### Examples: 
 `@app.get("/store/<string:store_id>")`
@@ -79,7 +77,7 @@ Kurro uses standard HTTP response status codes to indicate the success or failur
     `except KeyError:`
         `abort(404, message="Item not found.")`
 
-Furthermore, status codes in the 2xx range indicate success or created, while in the 4xx indicate an error that failed because the user did not provide appropiate information for that specific request (e.g., message="A store with that name already exists." , message="Admin privilege required.", etc.). Status codes in the 5xx range indicate an error with Kurro's servers (e.g message="An error occurred while inserting the item) - these kind of error barley occurs. 
+Status codes in the 2xx range indicate success or successfully created. In contrast, the 4xx indicates an error that failed because the user did not provide appropriate information for that specific request (e.g., message="A store with that name already exists.", message="Admin privilege required." etcetera.). Status codes in the 5xx range indicate an error with Kurro's servers (e.g., message="An error occurred while inserting the item) - this kind of error barely occurs. 
 
 ## Kurro API HTTP  status Codes 
 
@@ -93,6 +91,11 @@ Furthermore, status codes in the 2xx range indicate success or created, while in
 ![401 Unauthorized](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/401-%20unauthorized%20finally%20final.png)
 
 ## Handling Errors
+* It provides Swagger (with Swagger UI) and other documentations out of the box. It uses the same marshmallow schemas you use for API validation and some simple decorators in your code to generate the documentation.
+* Flask-Smorest uses flask_smorest.abort to return error responses instead of manually returning the error JSON and error code.
+* Flask-Smorest projects define marshmallow schemas that represent incoming data (for deserialization and validation) and outgoing data (for serialization). It uses these schemas to automatically validate the data and turn Python objects into JSON.
+
+
 
 # Expanding Responses
 
