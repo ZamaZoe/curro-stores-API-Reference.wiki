@@ -58,7 +58,7 @@ Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HT
 
 # Connected Accounts
 
-# Errors
+# API Errors
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
 
 ### Examples: 
@@ -96,7 +96,13 @@ Status codes in the 2xx range indicate success or successfully created. In contr
 Our client libraries can produce various errors when creating stores and items in stores, such as authentication errors, incorrect data types, and invalid parameters.   
 
 Related guide: [Error Handling](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/Handling-Errors)
+
 # Expanding Responses
+* Flask-Smorest uses flask_smorest.abort to return error responses instead of manually returning the error JSON and error code.
+* Flask-Smorest projects define marshmallow schemas that represent incoming data (for deserialization and validation) and outgoing data (for serialization). It uses these schemas to automatically validate the data and turn Python objects into JSON.
+* A small improvement we can do on this is use the abort function from Flask-Smorest, which helps us write these messages and include a bit of extra information too.
+* At the moment when we create items and stores, we expect there to be certain items in the JSON body of the request. If those items are missing, the app will return an error 500, which means "Internal Server Error". Instead of that, it's good practice to return an error 400 and a message telling the client what went wrong. To do so, let's inspect the body of the request and see if it contains the data we need. Let's change our create_item() function to this:
+
 
 
 
