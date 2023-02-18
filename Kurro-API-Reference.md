@@ -47,6 +47,8 @@ response: `status: 200 OK`
 
 To avoid re-authentication when the JWT expires, our API provides users with two tokens at login: an [access token]( [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) ) they can use to access the endpoints and a [refresh token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/refresh-token) to gain a new access token without having to provide their username and password all over again, see an example below:
 
+![access and refresh token.1](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/postman.png)
+
 ![access and refresh token](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/Access_token_refresh.v1.png)
 
  * A **fresh access token** is given to users immediately after logging in.
