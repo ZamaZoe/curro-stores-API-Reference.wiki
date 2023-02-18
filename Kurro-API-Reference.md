@@ -91,6 +91,9 @@ Status codes in the 2xx range indicate success or successfully created. In contr
 ![401 Unauthorized](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/401-%20unauthorized%20finally%20final.png)
 
 ### Attributes
+Below is the list of possible error attributes that the Kurro API can return: 
+
+![Error Attributes](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/attributes..png)
 
 ## Handling Errors
 Our client libraries can produce various errors when creating stores and items in stores, such as authentication errors, incorrect data types, and invalid parameters.   
