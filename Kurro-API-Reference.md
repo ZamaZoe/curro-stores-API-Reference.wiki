@@ -49,6 +49,8 @@ To avoid re-authentication when the JWT expires, our API provides users with two
 
 ![access and refresh token.1](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/postman.png)
 
+![access and refresh token.2](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/postman.1.png)
+
 ![access and refresh token](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/Access_token_refresh.v1.png)
 
  * A **fresh access token** is given to users immediately after logging in.
