@@ -20,7 +20,6 @@ The Kurro API differs for every account as we release new [versions](https://kur
 
 # Authentication
 ### User Authentication with Flask-JWT-Extended
-
 Kurro API uses [JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) to authenticate requests. The Flask app signs the JWTs through its signature using the secret key (the username and password), then the API validates the login information, generates the JWT, and sends the [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) to the client. The API decodes the generated access token and determines which mode this app will use.
 
 In the JWT, our API stores the user ID; the client then keeps the JWT([access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token)) and sends it to the API on every request. The API treats requests that include a JWT as "logged in." **See the example below:** 
@@ -36,12 +35,10 @@ In the JWT, our API stores the user ID; the client then keeps the JWT([access to
 }
 `
 
-
 response: `status: 200 OK`
 
 `{`
     `"access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNjc2MzcyMDUyLCJqdGkiOiJhODBjNTRiMy0yNDdhLTRhNmQtYjY1ZS1iYTAwNjUwOTJjMzIiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoxNSwibmJmIjoxNjc2MzcyMDUyLCJleHAiOjE2NzYzNzI5NTIsImlzX2FkbWluIjpmYWxzZX0.MgZH138v7wIE87ecghvKr033btqBMvWCiGhfPxSazWU",}`
-
 
 ### Token Refreshing
 
@@ -69,7 +66,6 @@ Kurro uses standard HTTP response status codes to indicate the success or failur
     `except KeyError:`
         `abort(404, message="Store not found.")`
 
-
 `@app.get("/item/<string:item_id>")`
 `def get_item(item_id):`
     `try:`
@@ -81,13 +77,9 @@ Status codes in the 2xx range indicate success or successfully created. In contr
 
 ## Kurro API HTTP  status Codes 
 
-
 ![HTTPS Status Code Summary](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/HTTPS%20Status%20Code.png)
 
-
 ## Error Types
-
-
 ![401 Unauthorized](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/401-%20unauthorized%20finally%20final.png)
 
 ### Attributes
@@ -96,54 +88,12 @@ Below is the list of possible error attributes that the Kurro API can return:
 ![Error Attributes](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/attributes..png)
 
 ## Handling Errors
-Our client libraries can produce various errors when creating stores and items in stores, such as authentication errors, incorrect data types, and invalid parameters.   
+Our client libraries can produce various errors when creating stores and items in stores, such as authentication errors,  IntegrityError for when a client attempts to create a store with a name that already exists, incorrect data types, invalid parameters, and SQLAlchemyError for anything else.   
 
 Related guide: [Error Handling](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/Handling-Errors)
 
-# Expanding Responses
-* Flask-Smorest uses flask_smorest.abort to return error responses instead of manually returning the error JSON and error code.
-* Flask-Smorest projects define marshmallow schemas that represent incoming data (for deserialization and validation) and outgoing data (for serialization). It uses these schemas to automatically validate the data and turn Python objects into JSON.
-* A small improvement we can do on this is use the abort function from Flask-Smorest, which helps us write these messages and include a bit of extra information too.
-* At the moment when we create items and stores, we expect there to be certain items in the JSON body of the request. If those items are missing, the app will return an error 500, which means "Internal Server Error". Instead of that, it's good practice to return an error 400 and a message telling the client what went wrong. To do so, let's inspect the body of the request and see if it contains the data we need. Let's change our create_item() function to this:
-
-### Intergrity Error
-### SQLachemyError
-
-* Note here we're catching two different errors, IntegrityError for when a client attempts to create a store with a name that already exists, and SQLAlchemyError for anything else.
-* Since the StoreModel's name column is marked as unique=True, then an IntegrityError is raised when we try to insert another row with the same name.
-### Get models by ID from the database using SQLAlchemy
-Using the model class's query attribute, we have access to two very handy methods:
-
-ItemModel.query.get(item_id) gives us an ItemModel object from the database where the item_id matches the primary key.
-ItemModel.query.get_or_404(item_id) does the same, but makes Flask immediately return a "Not Found" message, together with a 404 error code, if no model can be found with that ID in the database.
-
-When we use `.get_or_404()` and nothing is found, this is the response from the API:
-
-`{"code": 404, "status": "Not Found"}`
-
-The status code of this response is also 404.
-
-* We're going to use .get_or_404() repeatedly in our resources!
-### Delete models with relationships using cascades
-
-When you delete a model that has a relationship to other models that still exist, the default behavior in SQLAlchemy with PostgreSQL is to raise an error. This is because SQLAlchemy does not want to allow you to accidentally delete data that is still being used by other models.
-
-Let's say you have a Store 1 that has two items, Item 1 and Item 2. If you try to delete Store 1 without first deleting Item 1 and Item 2, SQLAlchemy will raise an error because the items are still related to the store.
-
-This means the items have a Foreign Key that references the store you're trying to delete. If the store actually was deleted, the items have a store ID that references something that doesn't exist.
-
-To fix this, you can use a feature called "cascading deletes". Cascading deletes allow you to specify that when a model is deleted, any related models should also be deleted automatically.
-
-SQLAlchemy makes it easy to add cascades to our models, here's how you might do that!
-
-Let's say you have a Store 1 that has two items, Item 1 and Item 2. If you try to delete Store 1 without first deleting Item 1 and Item 2, SQLAlchemy will raise an error because the items are still related to the store.
-
-This means the items have a Foreign Key that references the store you're trying to delete. If the store actually was deleted, the items have a store ID that references something that doesn't exist.
-
-To fix this, you can use a feature called "cascading deletes". Cascading deletes allow you to specify that when a model is deleted, any related models should also be deleted automatically.
-
-SQLAlchemy makes it easy to add cascades to our models, here's how you might do that!
 # Idempontent Requests
+
 Updating models with SQLAlchemy
 A frequent operation in REST APIs is the "upsert", or "update or insert".
 
