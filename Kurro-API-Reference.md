@@ -44,7 +44,10 @@ response: `status: 200 OK`
 
 To avoid re-authentication when the JWT expires, our API provides users with two tokens at login: an [access token]( [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) ) they can use to access the endpoints and a [refresh token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/refresh-token) to gain a new access token without having to provide their username and password all over again, see an example below:
 
-![access and refresh token.3](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/postman.3.png)
+``{
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNjc2NTgyODQzLCJqdGkiOiIyYjMxYzk4Ni1jYWI5LTQ3OWUtYjkzZi0zNjk1ODAzYzgyZWIiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoxOSwibmJmIjoxNjc2NTgyODQzLCJleHAiOjE2NzY1ODM3NDMsImlzX2FkbWluIjpmYWxzZX0.6Ulxe0XaRaY74pX0Rbelp7jdJbBhF8kgiO3xhtf1VbA",
+    "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTY3NjU4Mjg0MywianRpIjoiNTNhMGRhNDYtMGUyMi00ODg3LWFhNjQtMWI4ODQ4YzBjOTI4IiwidHlwZSI6InJlZnJlc2giLCJzdWIiOjE5LCJuYmYiOjE2NzY1ODI4NDMsImV4cCI6MTY3OTE3NDg0MywiaXNfYWRtaW4iOmZhbHNlfQ.hZwgjXna3K6vJx4UvhqDy-fA5BNybRjrrTFgJ9gOYCg"
+}``
 
  * A **fresh access token** is given to users immediately after logging in.
  * A **non-fresh access token** is provided to users when they continue to use their refresh token.
@@ -77,15 +80,15 @@ Status codes in the 2xx range indicate success or successfully created. In contr
 
 ## Kurro API HTTP  status Codes 
 
-![HTTPS Status Code Summary](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/HTTPS%20Status%20Code.png)
+![HTTPS Status Code Summary](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/HTTPS%20Status%20Code%20Summary.png)
 
 ## Error Types
-![401 Unauthorized](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/401-%20unauthorized%20finally%20final.png)
+![401 Unauthorized](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/Kurro%20Api%20Errors.png)
 
 ### Attributes
 Below is the list of possible error attributes that the Kurro API can return: 
 
-![Error Attributes](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/attributes..png)
+![Error Attributes](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/API%20Errors.png)
 
 ## Handling Errors
 Our client libraries can produce various errors when creating stores and items in stores, such as authentication errors,  IntegrityError for when a client attempts to create a store with a name that already exists, incorrect data types, invalid parameters, and SQLAlchemyError for anything else.   
