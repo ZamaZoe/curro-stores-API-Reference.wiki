@@ -37,7 +37,8 @@ To avoid re-authentication when the JWT expires, our API provides users with two
 
 Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail.
 
-# Connected Accounts
+# Connected Stores
+Kurro provides an API for all significant CRUD operations related to Stores.
 
 # API Errors
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
