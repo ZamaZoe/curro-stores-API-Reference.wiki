@@ -22,20 +22,14 @@ The Kurro API differs for every account as we release new [versions](https://kur
 ### User Authentication with Flask-JWT-Extended
 Kurro API uses [JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) to authenticate requests. The Flask app signs the JWTs through its signature using the secret key (the username and password), then the API validates the login information, generates the JWT, and sends the [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) to the client. The API decodes the generated access token and determines which mode this app will use.
 
-In the JWT, our API stores the user ID; the client then keeps the JWT([access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token)) and sends it to the API on every request. The API treats requests that include a JWT as "logged in." **See the example below:**
+In the JWT, our API stores the user ID; the client then keeps the JWT([access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token)) and sends it to the API on every request. The API treats requests that include a JWT as "logged in." 
  
 ![secret key](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/Secret%20Key%201.png)
 
-`    app.config["JWT_SECRET_KEY"] = "zamazoe"`, `str(secrets.SystemRandom().getrandbits(128))`
-`    jwt = JWTManager(app)`
- 
-##### Client-side ([requestBody&response](https://ladivinefreelancewriters.wordpress.com/2022/11/15/api-overview-2/)):
-
-`{
- "username": "zamazoe6",
- "password": "1234"
-}
-`
+`{`
+ `"username": "zamazoe6",`
+ `"password": "1234"`
+`}`
 
 response: `status: 200 OK`
 
