@@ -53,7 +53,37 @@ The API will have the endpoints shown below.t
 
 ## Stores
 ![store-post-create](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/stores-post-create.png)
-Create a store.
+## Request: Create a store.
+#### parameters - not required
+#### requestBody - Required
+#### example: 
+
+`{`
+  `"name": "string"`
+`}`
+## Responses 
+`201` Created 
+
+### Example Value:
+``{``
+  ``"name": "string",``
+  ``"tags": [``
+    ``{``
+      ``"name": "string",``
+      ``"id": 0``
+    ``}``
+  ``],``
+  ``"items": [``
+    ``{``
+      ``"name": "string",``
+      ``"price": 0,``
+      ``"id": 0``
+    ``}``
+  ``],``
+  ``"id": 0``
+``}``
+
+
 
 
 # API Errors
