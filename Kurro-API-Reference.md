@@ -42,7 +42,7 @@ Kurro provides an API for all significant CRUD operations related to Stores.
 
 ## Stores
 
-![accounts-stores](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/accounts-stores.1.png)
+![accounts-stores](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/accounts-stores.1.1.png)
 
 # API Errors
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
