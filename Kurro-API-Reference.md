@@ -51,10 +51,12 @@ The API will have the endpoints shown below.t
 * Given its name, retrieve an individual store and all its items.
 * Given a store name, retrieve only a list of item within it.
 
-## Stores
+## Create a store
+Clients can use this endpoint to create stores.
+
 ![baseurl](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/base%20url12.png)
 
-### example: 
+## **Example:** 
 
 ![store-example](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/store-example%201.png)
 
