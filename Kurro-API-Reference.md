@@ -53,6 +53,12 @@ The API will have the endpoints shown below.t
 
 ## Create a store
 Clients can use this endpoint to create stores.
+## Request
+
+`POST /store {"name": "My Store"}`
+
+## Response
+`{"name": "My Store", "items": []}`
 
 ![baseurl](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/base%20url12.png)
 
@@ -89,6 +95,16 @@ requestBody: not required
 `}`
 
 
+## Users
+
+Method | Endpoint | Description
+-- | -- | --
+POST | /register | Create user accounts given an email and password.
+POST | /login | Get a JWT given an email and password.
+🔒POST | /logout | Revoke a JWT.
+🔒POST | /refresh | Get a fresh JWT given a refresh JWT.
+GET | /user/{user_id} | (dev-only) Get info about a user given their ID.
+DELETE | /user/{user_id} | (dev-only) Delete a user given their ID.
 
 
 # API Errors
