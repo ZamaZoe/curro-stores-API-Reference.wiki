@@ -41,8 +41,7 @@ Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HT
 Kurro provides an API for all significant CRUD operations related to Stores.
 
 ## Stores
-
-![accounts-stores](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/accounts-stores.1.1.png)
+![store-post-create](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/stores-post-create.png)
 
 # API Errors
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
