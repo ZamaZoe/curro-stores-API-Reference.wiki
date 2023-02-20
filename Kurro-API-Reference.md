@@ -37,11 +37,24 @@ To avoid re-authentication when the JWT expires, our API provides users with two
 
 Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail.
 
-# Connected Stores
-Kurro provides an API for all significant CRUD operations related to Stores.
+# How to Interact with Kurro Stores REST API
+Kurro provides an API for all significant CRUD operations related to Stores.In this course we'll build a REST API to expose interactions with stores, items, tags, and users. The API will allow clients to:
+
+Create and retrieve information about stores.
+Create, retrieve, search for, update, and delete items in those stores.
+Create tags and link them to items; and search for items with specific tags.
+Add user authentication to the client apps using the API.
+The API will have the endpoints shown below.t 
+* Create stores, each with a name and a list of stocked items.
+* Create an item within a store, each with a name and a price.
+* Retrieve a list of all stores and their items.
+* Given its name, retrieve an individual store and all its items.
+* Given a store name, retrieve only a list of item within it.
 
 ## Stores
 ![store-post-create](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/stores-post-create.png)
+Create a store.
+
 
 # API Errors
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
