@@ -63,6 +63,7 @@ The API will have the endpoints shown below.t
 `}`
 ## Responses 
 `201` Created 
+![201-created](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/response%20-%20created%20-stores.png)
 
 ### Example Value:
 ``{``
