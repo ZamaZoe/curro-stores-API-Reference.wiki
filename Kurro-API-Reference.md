@@ -66,6 +66,14 @@ Clients can use this endpoint to create stores.
 
 ![201-created](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/201-created.1.png)
 
+## Default Response Errors
+``{``
+  ``"errors": {},``
+  ``"status": "string",``
+  ``"code": 0,``
+  ``"message": "string"``
+``}``
+
 # API Errors
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
 
