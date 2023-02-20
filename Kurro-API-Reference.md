@@ -86,7 +86,27 @@ The API will have the endpoints shown below.t
   ``],``
   ``"id": 0``
 ``}``
+### Store Schema
 
+**Properties** | **Type** | **Required** |****Description****
+-- | -- | -- | --
+**store** |   | Required | Created store
+name | string | Required |  
+**tags** |   | Required | Tags in the store
+name | string | Required |  
+id | integer | Required |  
+****items**** |   | Required | Items stocked in the store
+name | string | Required |  
+price | number | Required |  
+id | integer | Required |  
+****id**** | integer | Required | Store id
+
+
+
+<!--EndFragment-->
+</body>
+
+</html>
 
 
 
@@ -142,3 +162,4 @@ This idempotency is frequently seen with PUT requests. You can see it in action 
 # Versioning
 
 
+## 
