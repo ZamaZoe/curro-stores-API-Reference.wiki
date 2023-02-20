@@ -101,15 +101,6 @@ price | number | Required |  
 id | integer | Required |  
 ****id**** | integer | Required | Store id
 
-
-
-<!--EndFragment-->
-</body>
-
-</html>
-
-
-
 # API Errors
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
 
