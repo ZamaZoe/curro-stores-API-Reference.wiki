@@ -52,54 +52,17 @@ The API will have the endpoints shown below.t
 * Given a store name, retrieve only a list of item within it.
 
 ## Stores
-![store-post-create](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/stores-post-create.png)
-## Request: Create a store.
-#### parameters - not required
-#### requestBody - Required
-#### example: 
+![baseurl](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/base%20url12.png)
 
-`{`
-  `"name": "string"`
-`}`
+### example: 
+
+![store-example](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/store-example%201.png)
+
 ## Responses 
 
-`201` Created 
+### `201` Created 
 
 ![201-created](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/201-created.1.png)
-
-
-### Example Value:
-``{``
-  ``"name": "string",``
-  ``"tags": [``
-    ``{``
-      ``"name": "string",``
-      ``"id": 0``
-    ``}``
-  ``],``
-  ``"items": [``
-    ``{``
-      ``"name": "string",``
-      ``"price": 0,``
-      ``"id": 0``
-    ``}``
-  ``],``
-  ``"id": 0``
-``}``
-### Store Schema
-
-**Properties** | **Type** | **Required** |****Description****
--- | -- | -- | --
-**store** |   | Required | Created store
-name | string | Required |  
-**tags** |   | Required | Tags in the store
-name | string | Required |  
-id | integer | Required |  
-****items**** |   | Required | Items stocked in the store
-name | string | Required |  
-price | number | Required |  
-id | integer | Required |  
-****id**** | integer | Required | Store id
 
 # API Errors
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
