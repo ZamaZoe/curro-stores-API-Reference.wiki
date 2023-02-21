@@ -53,15 +53,12 @@ The API will have the endpoints shown below.t
 
 ## Create a store
 
-
 Method|Endpoint |Description
 -- | -- | --
 GET | /store | Get a list of all stores.
 POST| /store | Create a store.
 GET| /store/{id} | Get a single store, given its unique id.
 DELETE| /store/{id} | Delete a store, given its unique id.
-
-
 
 Clients can use this endpoint to create stores.
 ## Request
@@ -105,6 +102,16 @@ requestBody: not required
   `"message": "string"`
 `}`
 
+## Items
+
+Method | Endpoint | Description
+-- | -- | --
+🔒GET | /item | Get a list of all items in all stores.
+🔒🔒POST | /item | Create a new item, given its name and price in the body of the request.
+🔒GET | /item/{id} | Get information about a specific item, given its unique id.
+PUT | /item/{id} | Update an item given its unique id. The item name or price can be given in the body of the request.
+🔒DELETE | /item/{id} | Delete an item given its unique id.
+
 
 ## Users
 
@@ -139,6 +146,9 @@ Kurro uses standard HTTP response status codes to indicate the success or failur
 Status codes in the 2xx range indicate success or successfully created. In contrast, the 4xx indicates an error that failed because the user did not provide appropriate information for that specific request (e.g., message="A store with that name already exists.", message="Admin privilege required." etcetera.). Status codes in the 5xx range indicate an error with Kurro's servers (e.g., message="An error occurred while inserting the item) - this kind of error barely occurs. 
 
 ## Kurro API HTTP  status Codes 
+
+HTTP STATUS CODE SUMMARY
+
 
 ![HTTPS Status Code Summary](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/HTTPS%20Status%20Code%20Summary.png)
 
