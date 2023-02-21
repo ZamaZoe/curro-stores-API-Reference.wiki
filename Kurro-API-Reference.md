@@ -52,9 +52,9 @@ Some of the endpoints will require authentication, depending on the status of yo
 * Two 🔒🔒 means the user will need to have authenticated within the last few minutes to make a request.
 * No locks mean anybody can make a request.
 
-## Kurro API Endpoints - Core Resources
+## Kurro API - Core Resources
 
-### Stores
+### Stores Resource
 
 Clients can create, update and delete stores using this endpoint. Given its unique id, they can also get a single store or a list of all stores. 
 
@@ -147,7 +147,7 @@ requestBody | Required
 `}`
 
 
-## Items
+## Items Resource
 
 Clients can create items, given their name and price in the body request. They can get a list of all items in all stores; delete and update items.
 
@@ -185,7 +185,7 @@ PUT | /item/{id} | Update an item given its unique id. The item name or price ca
 `]`
 
 
-## Tags
+## Tags Resource
 
 Method | Endpoint | Description
 -- | -- | --
@@ -196,7 +196,7 @@ DELETE | /item/{id}/tag/{id} | Unlink a tag from an item.
 GET | /tag/{id} | Get information about a tag given its unique id.
 DELETE | /tag/{id} | Delete a tag, which must have no associated items.
 
-## Users
+## Users Resource
 
 Method | Endpoint | Description
 -- | -- | --
@@ -206,9 +206,6 @@ POST | /login | Get a JWT given an email and password.
 🔒POST | /refresh | Get a fresh JWT given a refresh JWT.
 GET | /user/{user_id} | (dev-only) Get info about a user given their ID.
 DELETE | /user/{user_id} | (dev-only) Delete a user given their ID.
-
-
-
 
 # API Errors
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages. See the example below: 
