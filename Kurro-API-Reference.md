@@ -52,24 +52,11 @@ Some of the endpoints will require authentication, depending on the status of yo
 * Two 🔒🔒 means the user will need to have authenticated within the last few minutes to make a request.
 * No locks mean anybody can make a request.
 
+## Kurro API Endpoints - Core Resources
 
+### Stores
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## Create a store
+clients can create, update and delete stores using this endpoint. Given its unique id, they can also get a single store or a list of all stores. 
 
 Method|Endpoint |Description
 -- | -- | --
@@ -78,23 +65,15 @@ POST| /store | Create a store.
 GET| /store/{id} | Get a single store, given its unique id.
 DELETE| /store/{id} | Delete a store, given its unique id.
 
-Clients can use this endpoint to create stores.
+### Create stores
+
 ## Request
 
 `POST /store {"name": "My Store"}`
 
-## Response
+## Response - `201 Created`
+
 `{"name": "My Store", "items": []}`
-
-![baseurl](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/base%20url12.png)
-
-## **Example:** 
-
-![store-example](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/store-example%201.png)
-
-## Responses 
-
-### `201` Created 
 
 ![201-created](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/201-created.1.png)
 
@@ -105,12 +84,44 @@ Clients can use this endpoint to create stores.
   ``"code": 0,``
   ``"message": "string"``
 ``}``
-## Get a store
-operation:`` Get /store``
-requestBody: not required
+### Retrieve all stores and their items
 
-## Responses:
-![201-created](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/201-created.1.png)
+Request:
+
+`GET /store`
+
+Response:
+`{`
+    `"stores": [`
+        `{`
+            `"name": "My Store",`
+            `"items": [`
+                `{`
+                    `"name": "Chair",`
+                    `"price": 175.50`
+                `}`
+            `]`
+        `}`
+    `]`
+`}`
+
+### Get a particular store
+
+Request:
+
+`GET /store/My Store`
+
+Response:
+``{``
+    ``"name": "My Store",``
+    ``"items": [``
+        ``{``
+            ``"name": "Chair",``
+            ``"price": 175.50``
+        ``}``
+    ``]``
+``}``
+
 
 ## Default Errors:
 `{`
@@ -122,6 +133,8 @@ requestBody: not required
 
 ## Items
 
+Clients can create items, given their name and price in the body request. They can get a list of all items in all stores; delete and update items.
+
 Method | Endpoint | Description
 -- | -- | --
 🔒GET | /item | Get a list of all items in all stores.
@@ -130,6 +143,28 @@ Method | Endpoint | Description
 PUT | /item/{id} | Update an item given its unique id. The item name or price can be given in the body of the request.
 🔒DELETE | /item/{id} | Delete an item given its unique id.
 
+### Create items
+Request:
+
+`POST /store/My Store/item {"name": "Chair", "price": 175.50}`
+
+Responses 
+
+`{"name": "Chair", "price": 175.50}`
+
+### Get only items in a store
+Request:
+
+`GET /store/My Store/item`
+
+Response:
+
+`[`
+    `{`
+        `"name": "Chair",`
+        `"price": 175.50`
+    `}`
+`]`
 
 ## Users
 
