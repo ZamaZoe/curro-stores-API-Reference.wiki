@@ -65,11 +65,11 @@ POST| /store | Create a store.
 GET| /store/{id} | Get a single store, given its unique id.
 DELETE| /store/{id} | Delete a store, given its unique id.
 
-### Create a store
+### **Create a store**
 
-### Request
+### **Request**
 
-#### Properties for creating a store
+#### **Properties for creating a store**
 
 Operation | POST/url_base{{store}}
 -- | --
@@ -78,69 +78,72 @@ requestBody | Required
 
 #### Example
 
-![post-store](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/post_base_url_store.1.3.png)
+**`POST /store {"name": "My Store"}`**
 
-`POST /store {"name": "My Store"}`
+### **Response** 
 
-## Response - `201 Created`
-
-`{"name": "My Store", "items": []}`
+****- `201 Created`****
+****`{"name": "My Store", "items": []}`****
 
 ![201-created](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/201-created.1.png)
 
-## Default Response Errors
-``{``
-  ``"errors": {},``
-  ``"status": "string",``
-  ``"code": 0,``
-  ``"message": "string"``
-``}``
-### Retrieve all stores and their items
+## **Default Response Errors**
 
-Request:
+**``{``**
+  **``"errors": {},``**
+  **``"status": "string",``**
+  **``"code": 0,``**
+  **``"message": "string"``**
+**``}``**
 
-`GET /store`
+### **Retrieve all stores and their items**
 
-Response:
-`{`
-    `"stores": [`
-        `{`
-            `"name": "My Store",`
-            `"items": [`
-                `{`
-                    `"name": "Chair",`
-                    `"price": 175.50`
-                `}`
-            `]`
-        `}`
-    `]`
-`}`
+### **Request:**
 
-### Get a particular store
+**`GET /store`**
 
-Request:
+### **Response:**
+**`{`**
+    **`"stores": [`**
+        **`{`**
+            **`"name": "My Store",`**
+            **`"items": [`**
+                **`{`**
+                    **`"name": "Chair",`**
+                    **`"price": 175.50`**
+                **`}`**
+            **`]`**
+        **`}`**
+    **`]`**
+**`}`**
 
-`GET /store/My Store`
+### **Get a particular store**
 
-Response:
-``{``
-    ``"name": "My Store",``
-    ``"items": [``
-        ``{``
-            ``"name": "Chair",``
-            ``"price": 175.50``
-        ``}``
-    ``]``
-``}``
+### **Request:**
+
+**`GET /store/My Store`**
+
+### ****Response:****
+
+**``{``**
+    **``"name": "My Store",``**
+    **``"items": [``**
+        **``{``**
+            **``"name": "Chair",``**
+            **``"price": 175.50``**
+        **``}``**
+    **``]``**
+**``}``**
 
 
-## Default Errors:
-`{`
-  `"errors": {},`
-  `"status": "string",`
-  `"code": 0,`
-  `"message": "string"`
-`}`
+## **Default Errors:**
+
+**`{`**
+  **`"errors": {},`**
+  **`"status": "string",`**
+  **`"code": 0,`**
+  **`"message": "string"`**
+**`}`**
 
 ## Items
 
