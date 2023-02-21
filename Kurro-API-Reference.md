@@ -56,7 +56,7 @@ Some of the endpoints will require authentication, depending on the status of yo
 
 ### Stores
 
-clients can create, update and delete stores using this endpoint. Given its unique id, they can also get a single store or a list of all stores. 
+Clients can create, update and delete stores using this endpoint. Given its unique id, they can also get a single store or a list of all stores. 
 
 Method|Endpoint |Description
 -- | -- | --
@@ -65,9 +65,20 @@ POST| /store | Create a store.
 GET| /store/{id} | Get a single store, given its unique id.
 DELETE| /store/{id} | Delete a store, given its unique id.
 
-### Create stores
+### Create a store
 
-## Request
+### Request
+
+#### Properties for creating a store
+
+Operation | POST/url_base{{store}}
+-- | --
+Parameters | Not Required
+requestBody | Required
+
+#### Example
+
+![post-store](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/post_base_url_store.1.3.png)
 
 `POST /store {"name": "My Store"}`
 
