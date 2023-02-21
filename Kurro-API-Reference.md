@@ -38,18 +38,36 @@ To avoid re-authentication when the JWT expires, our API provides users with two
 Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail.
 
 # How to Interact with Kurro Stores REST API
-Kurro provides an API for all significant CRUD operations related to Stores.In this course we'll build a REST API to expose interactions with stores, items, tags, and users. The API will allow clients to:
+Kurro provides an API for all significant CRUD operations related to Stores, letting clients interact with stores, items, tags, and users. As a developer, you can do the following operations: 
 
-Create and retrieve information about stores.
-Create, retrieve, search for, update, and delete items in those stores.
-Create tags and link them to items; and search for items with specific tags.
-Add user authentication to the client apps using the API.
-The API will have the endpoints shown below.t 
 * Create stores, each with a name and a list of stocked items.
 * Create an item within a store, each with a name and a price.
 * Retrieve a list of all stores and their items.
 * Given its name, retrieve an individual store and all its items.
-* Given a store name, retrieve only a list of item within it.
+* Given a store name, retrieve only a list of an item within it.
+
+Some of the endpoints will require authentication, depending on the status of your account. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has a lock icon next to the method of a particular operation. Below is the brief meaning of the locks: 
+
+* One 🔒 means the user will need to have authenticated within the last few days to make a request.
+* Two 🔒🔒 means the user will need to have authenticated within the last few minutes to make a request.
+* No locks mean anybody can make a request.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Create a store
 
