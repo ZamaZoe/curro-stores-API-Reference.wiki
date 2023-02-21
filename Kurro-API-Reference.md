@@ -52,6 +52,17 @@ The API will have the endpoints shown below.t
 * Given a store name, retrieve only a list of item within it.
 
 ## Create a store
+
+
+Method|Endpoint |Description
+-- | -- | --
+GET | /store | Get a list of all stores.
+POST| /store | Create a store.
+GET| /store/{id} | Get a single store, given its unique id.
+DELETE| /store/{id} | Delete a store, given its unique id.
+
+
+
 Clients can use this endpoint to create stores.
 ## Request
 
