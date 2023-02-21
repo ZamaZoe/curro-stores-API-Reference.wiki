@@ -147,10 +147,8 @@ Status codes in the 2xx range indicate success or successfully created. In contr
 
 ## Kurro API HTTP  status Codes 
 
-HTTP STATUS CODE SUMMARY
+### HTTP STATUS CODE SUMMARY
 ![HTTPS Status Code Summary - final](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/HTTPS%20Status%20Code%20Summary-final.png)
-
-![HTTPS Status Code Summary](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/HTTPS%20Status%20Code%20Summary.png)
 
 ## Error Types
 ![401 Unauthorized](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/Kurro%20Api%20Errors.png)
