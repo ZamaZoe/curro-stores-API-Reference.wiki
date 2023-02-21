@@ -1,5 +1,5 @@
 # Introduction
-Kurro API is a store resource archetype organized around** REST** with Flask-Smorest and Python; it has consistent, intuitive, and predictable resource-oriented URLs, which makes interacting with them more natural; accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies,  allowing clients to perform the following operations: 
+Kurro API is a store resource archetype organized around **REST** with Flask-Smorest and Python; it has consistent, intuitive, and predictable resource-oriented URLs, which makes interacting with them more natural; accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies,  allowing clients to perform the following operations: 
 * Create and retrieve information about stores.
 * Create, retrieve, search for, update, and delete items in those stores.
 * Create tags, link them to items, and search for them with specific tags.
@@ -33,11 +33,11 @@ To avoid re-authentication when the JWT expires, our API provides users with two
  * A **fresh access token** is given to users immediately after logging in.
  * A **non-fresh access token** is provided to users when they continue to use their refresh token.
 
-### **Conclusion**
+### Conclusion
 
 Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail.
 
-# **How to Interact with Kurro Stores REST API**
+# How to Interact with Kurro Stores REST API
 Kurro provides an API for all significant CRUD operations related to Stores, letting clients interact with stores, items, tags, and users. As a developer, you can do the following operations: 
 
 * Create stores, each with a name and a list of stocked items.
@@ -52,9 +52,9 @@ Some of the endpoints will require authentication, depending on the status of yo
 * Two 🔒🔒 means the user will need to have authenticated within the last few minutes to make a request.
 * No locks mean anybody can make a request.
 
-## **Kurro API Endpoints - Core Resources**
+## Kurro API Endpoints - Core Resources
 
-### ** Stores**
+### Stores
 
 Clients can create, update and delete stores using this endpoint. Given its unique id, they can also get a single store or a list of all stores. 
 
@@ -65,11 +65,11 @@ POST| /store | Create a store.
 GET| /store/{id} | Get a single store, given its unique id.
 DELETE| /store/{id} | Delete a store, given its unique id.
 
-### **How to Create a store**
+### How to Create a store
 
-### **Request**
+#### Request
 
-#### **Properties for creating a store**
+##### Properties for creating a store
 
 Operation | POST/url_base{{store}}
 -- | --
@@ -78,72 +78,74 @@ requestBody | Required
 
 #### Example
 
-**`POST /store {"name": "My Store"}`**
+`POST /store {"name": "My Store"}`
 
-### **Response** 
+#### Response 
 
-****- `201 Created`****
-****`{"name": "My Store", "items": []}`****
+- `201 Created`
+`{"name": "My Store", "items": []}`
 
 ![201-created](https://github.com/ZamaZoe/curro-stores-API-Reference/blob/main/201-created.1.png)
 
-## **Default Response Errors**
+#### Default Response Errors
 
-**``{``**
-  **``"errors": {},``**
-  **``"status": "string",``**
-  **``"code": 0,``**
-  **``"message": "string"``**
-**``}``**
+``{``
+  ``"errors": {},``
+  ``"status": "string",``
+  ``"code": 0,``
+  ``"message": "string"``
+``}``
 
-### ** How to Retrieve all stores and their items**
+### How to Retrieve all stores and their items
 
-### **Request:**
+#### Request:
 
-**`GET /store`**
+`GET /store`
 
-### **Response:**
-**`{`**
-    **`"stores": [`**
-        **`{`**
-            **`"name": "My Store",`**
-            **`"items": [`**
-                **`{`**
-                    **`"name": "Chair",`**
-                    **`"price": 175.50`**
-                **`}`**
-            **`]`**
-        **`}`**
-    **`]`**
-**`}`**
+#### Response:
 
-### **How to Get a particular store**
+`{`
+    `"kurro-stores": [`
+        `{`
+            `"name": "Kurro-Midrand",`
+            `"items": [`
+                `{`
+                    `"name": "IEB Life Science Gr11",`
+                    `"price": 175.50`
+                `}`
+            `]`
+        `}`
+    `]`
+`}`
 
-### **Request:**
+### How to Get a particular store
 
-**`GET /store/My Store`**
+#### Request:
 
-### ****Response:****
+`GET /store/My Store`
 
-**``{``**
-    **``"name": "My Store",``**
-    **``"items": [``**
-        **``{``**
-            **``"name": "Chair",``**
-            **``"price": 175.50``**
-        **``}``**
-    **``]``**
-**``}``**
+#### Response:
+
+``{``
+    ``"name": "My Store",``
+    ``"items": [``
+        ``{``
+            ``"name": "Chair",``
+            ``"price": 175.50``
+        ``}``
+    ``]``
+``}``
 
 
-## **Default Errors:**
+#### Default Errors:
 
-**`{`**
-  **`"errors": {},`**
-  **`"status": "string",`**
-  **`"code": 0,`**
-  **`"message": "string"`**
-**`}`**
+`{`
+  `"errors": {},`
+  `"status": "string",`
+  `"code": 0,`
+   `"message": "string"`
+`}`
+
 
 ## Items
 
@@ -157,21 +159,23 @@ Method | Endpoint | Description
 PUT | /item/{id} | Update an item given its unique id. The item name or price can be given in the body of the request.
 🔒DELETE | /item/{id} | Delete an item given its unique id.
 
-### Create items
-Request:
+### How to Create items in a store
+
+#### Request:
 
 `POST /store/My Store/item {"name": "Chair", "price": 175.50}`
 
-Responses 
+#### Responses 
 
 `{"name": "Chair", "price": 175.50}`
 
 ### Get only items in a store
-Request:
+
+#### Request:
 
 `GET /store/My Store/item`
 
-Response:
+#### Response:
 
 `[`
     `{`
@@ -179,6 +183,18 @@ Response:
         `"price": 175.50`
     `}`
 `]`
+
+
+## Tags
+
+Method | Endpoint | Description
+-- | -- | --
+GET | /store/{id}/tag | Get a list of tags in a store.
+POST | /store/{id}/tag | Create a new tag.
+POST | /item/{id}/tag/{id} | Link an item in a store with a tag from the same store.
+DELETE | /item/{id}/tag/{id} | Unlink a tag from an item.
+GET | /tag/{id} | Get information about a tag given its unique id.
+DELETE | /tag/{id} | Delete a tag, which must have no associated items.
 
 ## Users
 
@@ -190,6 +206,8 @@ POST | /login | Get a JWT given an email and password.
 🔒POST | /refresh | Get a fresh JWT given a refresh JWT.
 GET | /user/{user_id} | (dev-only) Get info about a user given their ID.
 DELETE | /user/{user_id} | (dev-only) Delete a user given their ID.
+
+
 
 
 # API Errors
