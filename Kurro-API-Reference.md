@@ -33,11 +33,11 @@ To avoid re-authentication when the JWT expires, our API provides users with two
  * A **fresh access token** is given to users immediately after logging in.
  * A **non-fresh access token** is provided to users when they continue to use their refresh token.
 
-### Conclusion
+### **Conclusion**
 
 Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail.
 
-# How to Interact with Kurro Stores REST API
+# **How to Interact with Kurro Stores REST API**
 Kurro provides an API for all significant CRUD operations related to Stores, letting clients interact with stores, items, tags, and users. As a developer, you can do the following operations: 
 
 * Create stores, each with a name and a list of stocked items.
@@ -52,9 +52,9 @@ Some of the endpoints will require authentication, depending on the status of yo
 * Two 🔒🔒 means the user will need to have authenticated within the last few minutes to make a request.
 * No locks mean anybody can make a request.
 
-## Kurro API Endpoints - Core Resources
+## **Kurro API Endpoints - Core Resources**
 
-### Stores
+### ** Stores**
 
 Clients can create, update and delete stores using this endpoint. Given its unique id, they can also get a single store or a list of all stores. 
 
@@ -65,7 +65,7 @@ POST| /store | Create a store.
 GET| /store/{id} | Get a single store, given its unique id.
 DELETE| /store/{id} | Delete a store, given its unique id.
 
-### **Create a store**
+### **How to Create a store**
 
 ### **Request**
 
@@ -96,7 +96,7 @@ requestBody | Required
   **``"message": "string"``**
 **``}``**
 
-### **Retrieve all stores and their items**
+### ** How to Retrieve all stores and their items**
 
 ### **Request:**
 
@@ -117,7 +117,7 @@ requestBody | Required
     **`]`**
 **`}`**
 
-### **Get a particular store**
+### **How to Get a particular store**
 
 ### **Request:**
 
