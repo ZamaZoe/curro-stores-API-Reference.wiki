@@ -1,9 +1,5 @@
 # Introduction
-Kurro API is a store resource archetype organized around **REST** with Flask-Smorest and Python; it has consistent, intuitive, and predictable resource-oriented URLs, which makes interacting with them more natural; accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies,  allowing clients to perform the following operations: 
-* Create and retrieve information about stores.
-* Create, retrieve, search for, update, and delete items in those stores.
-* Create tags, link them to items, and search for them with specific tags.
-* Add user authentication to the client apps using the API. 
+Kurro API is a store resource archetype organized around **REST** with Flask-Smorest and Python; it has consistent, intuitive, and predictable resource-oriented URLs, which makes interacting with them more natural; accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies; allows clients to perform all significant CRUD operations. 
 
 Our API applies the anatomy of a Flask route in two parts: 
 * the endpoint decorator `@app.get("/store")` registers the route's endpoint with Flask. That's the `/store` bit. 
@@ -16,7 +12,9 @@ The Kurro API doesn't support bulk updates. You can work on only one object per 
 
 The Kurro API differs for every account as we release new [versions](https://kurro.com/docs/api#versioning) and tailor functionality. You can log in to see docs customized to your API version with your test key and data.
 
-> #### Here is the link to access our [BASE URL](https://ladivinefreelancewriters.wordpress.com/2022/11/14/rest-api-with-python-and-flask/) 
+> ## How to access the Kurro BASE URL 
+
+Here is the link to access our [BASE URL](https://ladivinefreelancewriters.wordpress.com/2022/11/14/rest-api-with-python-and-flask/) 
 
 # Authentication
 ### User Authentication with Flask-JWT-Extended
