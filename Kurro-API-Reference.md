@@ -1,5 +1,5 @@
 # Introduction
-Kurro API is a store resource archetype organized around **REST** with Flask-Smorest and Python; it has consistent, intuitive, and predictable resource-oriented URLs, which makes interacting with them more natural; accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies; allows clients to perform all significant CRUD operations. 
+Kurro API is a store resource archetype organized around [REST](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/API---Overview) with Flask-Smorest and Python; it has consistent, intuitive, and predictable resource-oriented URLs, which makes interacting with them more natural; accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies; allows clients to perform all significant CRUD operations. 
 
 Our API applies the anatomy of a Flask route in two parts: 
 * the endpoint decorator `@app.get("/store")` registers the route's endpoint with Flask. That's the `/store` bit. 
