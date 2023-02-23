@@ -35,6 +35,8 @@ To avoid re-authentication when the JWT expires, our API provides users with two
 
 Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail.
 
+The upcoming version of this API will use an API key for authentication and authorization. 
+
 # How to Interact with Kurro Stores REST API
 Kurro provides an API for all significant CRUD operations related to Stores, letting clients interact with stores, items, tags, and users. As a developer, you can do the following operations: 
 
