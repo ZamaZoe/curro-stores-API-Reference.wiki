@@ -136,7 +136,7 @@ requestBody | Required
     ``]``
 ``}``
 
-
+## Here is the link to the [sample code](https://ladivinefreelancewriters.wordpress.com/2022/11/15/flask-smorest-for-more-efficient-development/)
 #### Default Errors:
 
 `{`
