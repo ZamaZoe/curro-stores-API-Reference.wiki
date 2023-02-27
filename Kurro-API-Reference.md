@@ -136,7 +136,29 @@ requestBody | Required
     ``]``
 ``}``
 
+
+*** Sample Code: `@blp.arguments(StoreSchema)`
+    `@blp.response(201, StoreSchema)`
+    `def post(cls, store_data):`
+        `store = StoreModel(**store_data)`
+        `try:`
+            `db.session.add(store)`
+            `db.session.commit()`
+        `except IntegrityError:`
+            `abort(`
+                `400,`
+                `message="A store with that name already exists.",`
+                `)`
+        `except SQLAlchemyError:`
+                `abort(500, message="An error occurred creating the store.")`
+        `return store`
+    
+
+
+
+
 ## Here is the link to the [sample code](https://ladivinefreelancewriters.wordpress.com/2022/11/15/flask-smorest-for-more-efficient-development/)
+
 #### Default Errors:
 
 `{`
