@@ -8,7 +8,7 @@ Clients can use this API in production mode to access live data and services. Th
 
 For general documentation on the latest version of the Kurro API, please visit our developer portal at [Kurro developer's portal](developers.kurro.com). The portal contains comprehensive documentation on the API and its features and endpoints. Additionally, tutorials and sample codes are available to help you get started.
 
-# How to access Kurro API
+# How to Access Kurro API
 
 Here is the [BASE URL](https://api.kurro.com/v1/ ); you must generate an access token from the Kurro dashboard to access the API. Once you have the access token, you can make API calls to the Kurro API. For example, if you want to get a list of all your rules, you can use the following API call: /GET [secret keys](https://api.kurro.io/v1/).
 
@@ -42,6 +42,7 @@ Our API uses JSON Web Tokens ([JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wi
 ```
 
 ### Token Refreshing
+
 To refresh an access token, users must send a POST request to the /refresh endpoint with their refresh token in the body. The API will then respond with a new access token and [refresh token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/refresh-token). The user can then access the API end using the new access token.
 
 ````json
@@ -50,11 +51,13 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 }
 ````
 ### Conclusion
+
 Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All requests must include the API key in the request header. The upcoming version of this API will use an API key for authentication and authorization.
 
 # How to Interact with the Kurro Stores REST API
 
 # API Errors
+
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages for each error. Kurro also uses the JSON API specification to format its responses. That helps ensure that all responses are consistent and easy to parse.
 
 ### Examples
