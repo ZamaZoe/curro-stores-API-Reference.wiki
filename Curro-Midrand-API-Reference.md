@@ -76,7 +76,8 @@ Status codes in the 2xx range indicate success or successfully created. In contr
 
 ## Kurro API HTTP status Codes
 
-#### **HTTP STATUS CODE SUMMARY**
+#### **HTTP Status Code Summary**
+
 |Code|Status|Description|
 |:---:|:---|:---|
 |200|OK|success|
@@ -89,7 +90,35 @@ Status codes in the 2xx range indicate success or successfully created. In contr
 |422|Unprocessable Entity|A user with that username or email already exists.|
 |500|Internal Server|An error occurred while inserting the item|
 
+### Error Types
+
+|Code|Status|Description|
+|:---:|:---:|:---|
+|401|Unauthorized|- Admin privilege required.|
+|||- Invalid credentials.|
+|||- The token has been revoked,"error": "token_revoked."|
+|||- The token is not fresh, * error": fresh_token_required."|
+|||- The token has expired, "error": "token_expired."|
+|||- Signature verification failed, "error": "invalid_token."|
+|||- Request does not contain an access token, "error":"authorization_required."|
+
+### Attributes
+
+**Below is the list of possible error attributes that the Kurro API can return:**
+|Name|Type|Description|
+|:---:|:---|:---|
+|type|string|The type of error returned related to api_error, idempotency errors, and invalid request parameters.|
+|code|string|A short string indicating the error code reported such as authentication- required, email-invalid or idempotency_key_in-use.|
+|message|string|Returns an error 400 and a message telling the client what went wrong.(e.g., message="Bad request. Ensure 'price', 'store_id', and 'name' are included in the JSON payload.")|
+|param|string|If the error is parameter-specific, the parameter related to the error. For example, you can use this to display a message near the correct form field.|
+
+## Handling Errors
+
+Our client libraries can produce various errors when creating stores and items in stores, such as authentication errors, IntegrityError for when a client attempts to create a store with a name that already exists, incorrect data types, invalid parameters, and SQLAlchemyError for anything else, an existing, or an invalid query.
+
+See related guide: [Error Handling](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/Handling-Errors).
 
 
 
 
+            
