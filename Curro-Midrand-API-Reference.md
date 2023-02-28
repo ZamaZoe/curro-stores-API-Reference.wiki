@@ -2,15 +2,18 @@
 
 Kurro API enables developers to quickly and efficiently build powerful store-related applications using well-defined resources and parameters. Kurro API design provides an easy-to-use interface for creating, reading, updating, and deleting store resources. It uses a simplified version of the Representational State Transfer ([REST](https://en.wikipedia.org/wiki/Representational_state_transfer)) architecture to allow for easy integration with other applications and services. 
 
-Kurro API also provides authentication, authorization, and encryption tools, ensuring that data is secure and access is restricted to authenticated users only. It also offers robust logging capabilities for tracking API usage and performance. These features make Kurro API an excellent choice for developers looking to quickly and easily build store-related applications.
+Kurro API also provides [authentication](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs), authorization, and encryption tools, ensuring that data is secure and access is restricted to authenticated users only. It also offers robust logging capabilities for tracking API usage and performance. These features make Kurro API an excellent choice for developers looking to quickly and easily build store-related applications.
 
-You can also use this API in production mode to access production data and services. You must contact the API provider to get a production API key to make requests in production mode.
+Clients can use this API in production mode to access live data and services. The [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) obtained to authenticate the requests determines whether the request is in development or production mode.
 
 For general documentation on the latest version of the Kurro API, please visit our developer portal at [Kurro developer's portal](developers.kurro.com). The portal contains comprehensive documentation on the API and its features and endpoints. Additionally, tutorials and sample codes are available to help you get started.
 
 # How to access Kurro API
-Here is the [BASE URL](https://api.kurro.com/v1/ ); you must generate an API key from the Kurro dashboard to access the API. Once you have the API key, you can make API calls to the Kurro API. For example, if you want to get a list of all your rules, you can use the following API call: /GET [API Keys](https://api.kurro.com/v1/rules?api_key=YOUR_API_KEY)
+
+Here is the [BASE URL](https://api.kurro.com/v1/ ); you must generate an access token from the Kurro dashboard to access the API. Once you have the access token, you can make API calls to the Kurro API. For example, if you want to get a list of all your rules, you can use the following API call: /GET [secret keys](https://api.kurro.io/v1/).
+
 # Authentication
+
 Our API uses JSON Web Tokens ([JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs)) to authenticate the user and grant access to the requested resources. Clients sign the JWTs using the [secret key](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) (username and password). The API also uses the [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) to track the user's activity and log any changes made to the resources; and also uses the access token to generate an audit log of all processed requests. 
 
 ```python api = Api(app)
