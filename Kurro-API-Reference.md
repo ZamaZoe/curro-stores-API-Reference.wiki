@@ -38,6 +38,17 @@ Users must process all API requests over [HTTPS](http://en.wikipedia.org/wiki/HT
 The upcoming version of this API will use an API key for authentication and authorization. 
 
 # How to Interact with Kurro Stores REST API
+
+How to Interact with Kurro Stores REST API
+
+1. Create an account with Kurro Stores.
+
+2. Log in to your account and navigate to the API documentation page.
+
+3. Read the documentation to understand the different endpoints and parameters available.
+
+4. Use a REST client such as Postman to make
+
 Kurro provides an API for all significant CRUD operations related to Stores, letting clients interact with stores, items, tags, and users. As a developer, you can do the following operations: 
 
 * Create stores, each with a name and a list of stocked items.
