@@ -47,3 +47,49 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 ````
 ### Conclusion
 Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. The upcoming version of this API will use an API key for authentication and authorization. All requests must include the API key in the request header.
+
+# How to Interact with the Kurro Stores REST API
+
+# API Errors
+Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages for each error. Kurro also uses the JSON API specification to format its responses. That helps ensure that all responses are consistent and easy to parse.
+
+### Examples
+
+```python
+@app.get("/store/<string:store_id>") 
+def get_store(store_id):
+   try: 
+      return stores[store_id] 
+  except KeyError: 
+                abort(404, message="Store not found.")
+```
+
+```python 
+@app.get("/item/<string:item_id>") 
+def get_item(item_id): 
+   try:
+      return items[item_id]
+  except KeyError: 
+                abort(404, message="Item not found.")
+```
+Status codes in the 2xx range indicate success or successfully created. In contrast, the 4xx indicates an error that failed because the user did not provide appropriate information for that specific request (e.g., message="A store with that name already exists.", message="Admin privilege required." etcetera). Status codes in the 5xx range indicate an error with Kurro's servers (e.g., message="An error occurred while inserting the item) - this kind of error barely occurs.
+
+## Kurro API HTTP status Codes
+
+#### **HTTP STATUS CODE SUMMARY**
+|Code|Status|Description|
+|:---:|:---|:---|
+|200|OK|success|
+|201|OK|Successfully – Created store, or an item in store.|
+|400|Bad Request| Ensure 'price', 'store_id', and 'name' are included in the JSON payload."|
+|401|Unauthorized|Here is an elaborative list of [possible 401 errors](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/API---Overview).|
+|404|Not Found|Store or Item not found.|
+|405|Method Not  allowed|Refer to the code.|
+|409|Conflict|Store not found or Item not found.|
+|422|Unprocessable Entity|A user with that username or email already exists.|
+|500|Internal Server|An error occurred while inserting the item|
+
+
+
+
+
