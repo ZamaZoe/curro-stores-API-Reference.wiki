@@ -63,7 +63,26 @@ Some of the endpoints will require authentication, depending on the status of yo
 * Two 🔒🔒 means the user will need to have authenticated within the last few minutes to make a request.
 * No locks mean anybody can make a request.
 
-## Kurro API - Core Resources
+## Kurro Stores REST API - Core Resources
+
+The core resources of the Kurro Stores REST API are the stores, items (products created in stores), tags, and (users). These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers.
+
+The following tables list supported REST resources in the API and briefly describe each. In each case, the URI for the resource follows the base URI, https://MyDomainName.my.salesforce.com.
+
+Some of the endpoints will require authentication, depending on the status of your account. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has a lock icon next to the method of a particular operation. Below is the brief meaning of the locks:
+
+One 🔒 means the user will need to have authenticated within the last few days to make a request.
+Two 🔒🔒 means the user will need to have authenticated within the last few minutes to make a request.
+No locks mean anybody can make a request.
+
+
+
+
+For example, to retrieve basic information about an Account object in version 57.0 use https://MyDomainName.my.salesforce.com/services/data/v57.0/sobjects/Account.
+
+For information about standard and custom objects that you access with sObject resources, see [Object Reference for the Salesforce Platform](https://developer.salesforce.com/docs/atlas.en-us.242.0.object_reference.meta/object_reference/).
+
+Some of these resources are only available if you have the corresponding package installed or have the corresponding feature enabled.
 
 ### Stores Resource
 
