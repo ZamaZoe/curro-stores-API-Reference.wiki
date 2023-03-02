@@ -88,7 +88,7 @@ POST https://api.kurro.com/store
 ### Headers
 
 |Header Name|Description|Required|Values|
-|:---:|:---|:---|:---|
+|:---|:---|:---|:---|
 |Bearer|Access token|Required|See Authorization section|
 |Content-Type|The format of the data type|Required|Object|
 |Accept|The format of the returned data|required|application/json|
@@ -111,14 +111,14 @@ POST https://api.kurro.com/store
 }
 ```
 
-Response
+### Response
 
 |Element|Description|Type|Notes|
 |:---|:---|:---|:---|
 |name|Name of the new store|string|
 |items|name of the items created in store|array|
 
-Sample Response
+### Sample Response
 
 ```python
 {"name": "My Store", "items": []}
