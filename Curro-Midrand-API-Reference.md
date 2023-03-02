@@ -64,11 +64,11 @@ Some of the endpoints in these resources will require authentication, depending 
 * One 🔒 Lock: Authentication is required. To make a request, the user must have authenticated within the last few days.
 * Two 🔒🔒Locks: Authentication is required, and the user must have a paid subscription.
 
-Below is the list of supported REST resources in the API and a brief description of each endpoint under the resource. In each case, the URI for the resource follows the base URI, https://mystore.my.kurro.com/.
+#### Below is the list of supported REST resources in the API and endpoints under each resource. 
 
 ## Stores
 
-The following tables list the number of operations you can perform with this endpoint, including the parameters and the headers for each resource:  
+Stores resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://mystore.my.kurro.com/.
 
 Method | Endpoint | Description
 -- | -- | --
@@ -77,11 +77,16 @@ POST | /store | Create a store.
 GET | /store/{id} | Get a single store, given its unique id.
 DELETE | /store/{id} | Delete a store, given its unique id.
 
+## Example: How to Create a Store
+
 ### Headers
 
 ### Parameters
 
 Here is the related guidefor a detailed sample code, request and responses
+
+### Conclusion : 
+To access the sample code, parameters, and headers for each endpoint, please visit .....
 
 ## Items
 
