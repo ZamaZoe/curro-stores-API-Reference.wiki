@@ -54,7 +54,84 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 
 Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All requests must include the API key in the request header. The upcoming version of this API will use an API key for authentication and authorization.
 
-# How to Interact with the Kurro Stores REST API
+# Kurro Stores REST API - Core Resources
+The core resources of the Kurro Stores REST API are the stores, items (products created in stores), tags, and (users). These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers. 
+
+As a developer, you can do the following operations: 
+
+
+* Given its name, retrieve an individual store and all its items.
+* Given a store name, retrieve only a list of an item within it.
+* Create tags and link them to items; and search for items with specific tags.
+* Add user authentication to the client apps using the API.
+
+Some of the endpoints will require authentication, depending on the status of your account. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has a lock icon next to the method of a particular operation. Below is the brief meaning of the locks:
+
+* No lock: No authentication is required. 
+* One 🔒 Lock: Authentication is required. To make a request, the user must have authenticated within the last few days.
+* Two 🔒🔒Locks: Authentication is required, and the user must have a paid subscription.
+
+The following tables list supported REST resources in the API and briefly described each. In each case, the URI for the resource follows the base URI, https://MyStore.my.kurro.com.
+
+## Stores
+
+The following tables list the number of operations you can perform with this endpoint, including the parameters and the headers for each resource:  
+
+Method | Endpoint | Description
+-- | -- | --
+GET | /store | Get a list of all stores.
+POST | /store | Create a store.
+GET | /store/{id} | Get a single store, given its unique id.
+DELETE | /store/{id} | Delete a store, given its unique id.
+
+## Headers
+
+## Parameters
+
+Here is the related guidefor a detailed sample code, request and responses
+
+## Items
+
+Method | Endpoint | Description
+-- | -- | --
+🔒GET | /item | Get a list of all items in all stores.
+🔒🔒POST | /item | Create a new item, given its name and price in the body of the request.
+🔒GET | /item/{id} | Get information about a specific item, given its unique id.
+PUT | /item/{id} | Update an item given its unique id. The item name or price can be given in the body of the request.
+🔒DELETE | /item/{id} | Delete an item given its unique id.
+
+## Tags
+
+Method | Endpoint | Description
+-- | -- | --
+GET | /store/{id}/tag | Get a list of tags in a store.
+POST | /store/{id}/tag | Create a new tag.
+POST | /item/{id}/tag/{id} | Link an item in a store with a tag from the same store.
+DELETE | /item/{id}/tag/{id} | Unlink a tag from an item.
+GET | /tag/{id} | Get information about a tag given its unique id.
+DELETE | /tag/{id} | Delete a tag, which must have no associated items.
+
+## Users
+
+Method | Endpoint | Description
+-- | -- | --
+POST | /register | Create user accounts given an email and password.
+POST | /login | Get a JWT given an email and password.
+🔒POST | /logout | Revoke a JWT.
+🔒POST | /refresh | Get a fresh JWT given a refresh JWT.
+GET | /user/{user_id} | (dev-only) Get info about a user given their ID.
+DELETE | /user/{user_id} | (dev-only) Delete a user given their ID.
+
+## API Improvements
+ 
+ To improve this REST API, you will require to add:
+
+* Flask extensions to simplify our code.
+* Use Docker to run the API more reliably.
+* Use PostgreSQL for data storage.
+* Add user authentication.
+* Add item tagging.
+* Add an admin panel so changing data manually is easier.
 
 # API Errors
 
