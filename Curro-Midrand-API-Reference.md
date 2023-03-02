@@ -55,7 +55,8 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All requests must include the API key in the request header. The upcoming version of this API will use an API key for authentication and authorization.
 
 # Kurro Stores REST API - Core Resources
-The core resources of the Kurro Stores REST API are the stores, items (products created in stores), tags, and (users). These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers. 
+
+The core resources of the Kurro Stores REST API include **Stores**,** Items** (products created in stores), **Tags**, and**** Users****. These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers.
 
 The following tables list supported REST resources in the API and briefly described each. In each case, the URI for the resource follows the base URI, https://MyStore.my.kurro.com.
 
