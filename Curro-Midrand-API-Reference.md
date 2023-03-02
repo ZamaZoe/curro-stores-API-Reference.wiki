@@ -56,16 +56,15 @@ Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/H
 
 # Kurro Stores REST API - Core Resources
 
-The core resources of the Kurro Stores REST API include **Stores**,** Items** (products created in stores), **Tags**, and**** Users****. These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers.
+The core resources of the Kurro Stores REST API include **Stores**, **Items**, **Tags**, and ****Users****. These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers.
 
-The following tables list supported REST resources in the API and briefly described each. In each case, the URI for the resource follows the base URI, https://MyStore.my.kurro.com.
-
-Some of the endpoints will require authentication, depending on the status of your account. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has a lock icon next to the method of a particular operation. Below is the brief meaning of the locks:
+Some of the endpoints in these resources will require authentication, depending on your account status. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has a lock icon next to the method of a particular operation. Below is the brief meaning of the locks:
 
 * No lock: No authentication is required. 
 * One 🔒 Lock: Authentication is required. To make a request, the user must have authenticated within the last few days.
 * Two 🔒🔒Locks: Authentication is required, and the user must have a paid subscription.
 
+The following tables list supported REST resources in the API and briefly described each endpoint under the resource. In each case, the URI for the resource follows the base URI, https://MyStore.my.kurro.com.
 
 ## Stores
 
