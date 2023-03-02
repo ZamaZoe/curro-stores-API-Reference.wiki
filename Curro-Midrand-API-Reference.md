@@ -121,15 +121,19 @@ POST https://api.kurro.com/store
 ### Sample Response
 
 ```python
-{"name": "My Store", "items": []}
+{"name": "Curro Midrand", "items": []}
 ```
 ### Status Code for Responses
 
+|Code|Description|Notes|
+|:---:|:---|:---|
+|200|OK|Successful|
+|201|OK|Successful Created|
+|409|Conflict|Store with that name already exista|
+|405|Method Not Allowed|
+|422|Unproccessable Entity|
 
-Here is the related guidefor a detailed sample code, request and responses
-
-### Conclusion : 
-To access each endpoint's sample code, parameters, and headers, please visit .....
+Here is the related guide for detailed sample code, requests and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs)
 
 ## Items
 
