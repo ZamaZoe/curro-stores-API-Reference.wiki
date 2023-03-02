@@ -68,7 +68,7 @@ Some of the endpoints in these resources will require authentication, depending 
 
 ## Stores
 
-Stores resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://mystore.my.kurro.com/.
+Stores resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
 
 Method | Endpoint | Description
 -- | -- | --
@@ -79,6 +79,50 @@ DELETE | /store/{id} | Delete a store, given its unique id.
 
 ## Example: How to Create a Store
 
+Create a store
+
+### URL
+
+POST https://api.kurro.com/store
+
+### Headers
+
+|Header Name|Description|Required|Values|
+|:---:|:---|:---|:---|
+|Bearer|Access token|Required|See Authorization section|
+|Content-Type|The format of the data type|Required|Object|
+|Accept|The format of the returned data|required|application/json|
+
+### POST or PUT Body 
+
+Create a store with a name
+
+### Sample Request
+
+POST https://api.kurro.com/store
+
+Bearer: {access token}
+Content - Type: object
+Accept: Application/json
+
+```python
+{
+    "name": "Curro Midrand"
+}
+```
+
+Response
+
+|Element|Description|Type|Notes|
+|:---|:---|:---|:---|
+|name|Name of the new store|string|
+|items|name of the items created in store|array|
+
+Sample Response
+
+```python
+{"name": "My Store", "items": []}
+```
 ### Headers
 
 ### Parameters
@@ -86,7 +130,7 @@ DELETE | /store/{id} | Delete a store, given its unique id.
 Here is the related guidefor a detailed sample code, request and responses
 
 ### Conclusion : 
-To access the sample code, parameters, and headers for each endpoint, please visit .....
+To access each endpoint's sample code, parameters, and headers, please visit .....
 
 ## Items
 
