@@ -123,9 +123,8 @@ POST https://api.kurro.com/store
 ```python
 {"name": "My Store", "items": []}
 ```
-### Headers
+### Status Code for Responses
 
-### Parameters
 
 Here is the related guidefor a detailed sample code, request and responses
 
