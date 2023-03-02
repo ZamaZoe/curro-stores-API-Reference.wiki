@@ -101,9 +101,9 @@ Create a store with a name
 
 POST https://api.kurro.com/store
 
-Bearer: {access token}
-Content - Type: object
-Accept: Application/json
+- Bearer: {access token}
+- Content - Type: object
+- Accept: Application/json
 
 ```python
 {
