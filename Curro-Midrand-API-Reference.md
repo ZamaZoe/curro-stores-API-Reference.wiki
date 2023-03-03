@@ -67,11 +67,10 @@ Some of the endpoints in these resources will require authentication, depending 
 #### Below is the list of supported REST resources in the API and endpoints under each resource. 
 
 ## Stores
-
-Stores resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
+The store resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
 
 Method | Endpoint | Description
--- | -- | --
+|:--- |:--- |:---|
 GET | /store | Get a list of all stores.
 POST | /store | Create a store.
 GET | /store/{id} | Get a single store, given its unique id.
@@ -115,8 +114,8 @@ POST https://api.kurro.com/store
 
 |Element|Description|Type|Notes|
 |:---|:---|:---|:---|
-|name|Name of the new store|string|
-|items|name of the items created in store|array|
+|name|Name of the new store|String|
+|items|name of the items created in store|Array|
 
 ### Sample Response
 
@@ -129,26 +128,32 @@ POST https://api.kurro.com/store
 |:---:|:---|:---|
 |200|OK|Successful|
 |201|OK|Successful Created|
-|409|Conflict|Store with that name already exista|
+|409|Conflict|Store with that name already exists|
 |405|Method Not Allowed|
 |422|Unproccessable Entity|
 
-Here is the related guide for detailed sample code, requests and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs)
+Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
 ## Items
 
-Method | Endpoint | Description
--- | -- | --
+The Items resource provides access to a collection of items in store. It allows users to view, create, update, and delete items from the collection. The API also provides methods for searching and filtering items and strategies for sorting. The resource has a systematic hierarchical structure, with each item having a unique identifier and associated data.
+
+The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
+
+Method | Endpoint | Description|
+|:--- |:--- |:---|
 🔒GET | /item | Get a list of all items in all stores.
 🔒🔒POST | /item | Create a new item, given its name and price in the body of the request.
 🔒GET | /item/{id} | Get information about a specific item, given its unique id.
 PUT | /item/{id} | Update an item given its unique id. The item name or price can be given in the body of the request.
 🔒DELETE | /item/{id} | Delete an item given its unique id.
 
+Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
+
 ## Tags
 
-Method | Endpoint | Description
--- | -- | --
+|Method | Endpoint | Description|
+|:--- |:---|:---|
 GET | /store/{id}/tag | Get a list of tags in a store.
 POST | /store/{id}/tag | Create a new tag.
 POST | /item/{id}/tag/{id} | Link an item in a store with a tag from the same store.
@@ -158,8 +163,8 @@ DELETE | /tag/{id} | Delete a tag, which must have no associated items.
 
 ## Users
 
-Method | Endpoint | Description
--- | -- | --
+|Method | Endpoint | Description|
+|:--- |:---|:---|
 POST | /register | Create user accounts given an email and password.
 POST | /login | Get a JWT given an email and password.
 🔒POST | /logout | Revoke a JWT.
