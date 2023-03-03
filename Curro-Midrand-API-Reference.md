@@ -148,6 +148,10 @@ Method | Endpoint | Description|
 PUT | /item/{id} | Update an item given its unique id. The item name or price can be given in the body of the request.
 🔒DELETE | /item/{id} | Delete an item given its unique id.
 
+
+## Example: How to create items in store
+
+
 Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
 ## Tags
