@@ -136,7 +136,7 @@ POST https://api.kurro.com/store
 |405|Method Not Allowed|
 |422|Unproccessable Entity|
 
-##### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
+#### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
 ## Items
 
@@ -160,6 +160,7 @@ PUT | /item/{id} | Update an item given its unique id. The item name or price ca
 POST https://api.kurro.com/store/Kurro02%Midrand/item/
 
 ### Headers
+
 Header Name | Description | Required | Values
 -- | -- | -- | --
 Bearer | Access token | Required | See Authorization section
@@ -259,7 +260,7 @@ GET /store
     }
 ]
 ````
-###### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
+#### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
 ## Tags
 
