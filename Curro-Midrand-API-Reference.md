@@ -106,7 +106,7 @@ POST https://api.kurro.com/store
 
 ```json
 {
-    "name": "Curro Midrand"
+    "name": "Kurro Midrand"
 }
 ```
 
@@ -121,7 +121,7 @@ POST https://api.kurro.com/store
 
 ```json
 {
-    "name": "Curro Midrand",
+    "name": "Kurro Midrand",
     "items": []
 }
 ```
@@ -136,7 +136,7 @@ POST https://api.kurro.com/store
 |405|Method Not Allowed|
 |422|Unproccessable Entity|
 
-Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
+##### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
 ## Items
 
@@ -154,7 +154,29 @@ PUT | /item/{id} | Update an item given its unique id. The item name or price ca
 
 
 ## Example: How to create items in store
-### URL POST /store/My Store/item 
+
+### URL 
+
+POST https://api.kurro.com/store/Kurro02%Midrand/item/
+
+### Headers
+Header Name | Description | Required | Values
+-- | -- | -- | --
+Bearer | Access token | Required | See Authorization section
+Content-Type | The format of the data type | Required | Object
+Accept | The format of the returned data | required | application/json
+
+### POST or PUT Body
+
+Create an item in-store {Kurro Midrand}
+
+### Sample Request
+
+POST https://api.kurro.com/store/Kurro02%Midrand/item/
+
+- Bearer: {access token}
+- Content-Type: Array
+- Accept: Application/json
 
 ```json
 {
@@ -164,6 +186,14 @@ PUT | /item/{id} | Update an item given its unique id. The item name or price ca
 ```
 
 ### Response 
+
+|Element|Description|Type|Notes|
+|:---|:---|:---|:---|
+|name|Name of the new item|String|
+|price|amount of the item price|number|
+
+### Sample Response
+
 ```json
 {
     "name": "IEB Life Science Gr11",
@@ -185,7 +215,7 @@ GET /store
 {
     "stores": [
         {
-            "name": "Curro Midrand",
+            "name": "Kurro Midrand",
             "items": [
                 {
                     "name": "IEB Life Science Gr11",
@@ -196,7 +226,40 @@ GET /store
     ]
 }
 ```
-Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
+
+## Get a particular store
+### Request
+
+`GET /store/My Store`
+
+### Response
+```json
+{
+    "name": "Kurro Midrand",
+    "items": [
+        {
+            "name": "IEB Life Science Gr11",
+            "price": 175.50
+        }
+    ]
+}
+```
+## Get only items in a store
+
+### Request
+
+`GET /store/Kurro Midrand/item`
+
+### Response
+````json
+[
+    {
+        "name": "IEB Life Science Gr11",
+        "price": 175.50
+    }
+]
+````
+###### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
 ## Tags
 
