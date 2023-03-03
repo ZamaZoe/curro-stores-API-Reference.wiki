@@ -104,7 +104,7 @@ POST https://api.kurro.com/store
 - Content - Type: object
 - Accept: Application/json
 
-```python
+```json
 {
     "name": "Curro Midrand"
 }
@@ -119,9 +119,13 @@ POST https://api.kurro.com/store
 
 ### Sample Response
 
-```python
-{"name": "Curro Midrand", "items": []}
+```json
+{
+    "name": "Curro Midrand",
+    "items": []
+}
 ```
+
 ### Status Code for Responses
 
 |Code|Description|Notes|
@@ -150,8 +154,48 @@ PUT | /item/{id} | Update an item given its unique id. The item name or price ca
 
 
 ## Example: How to create items in store
+### URL POST /store/My Store/item 
 
+```json
+{
+    "name": "IEB Life Science Gr11",
+    "price": 175.50
+}
+```
 
+### Response 
+```json
+{
+    "name": "IEB Life Science Gr11",
+    "price": 175.50
+}
+```
+
+## Retrieve all stores and their items
+
+### Request
+
+```json
+GET /store
+```
+
+### Response
+
+```json
+{
+    "stores": [
+        {
+            "name": "Curro Midrand",
+            "items": [
+                {
+                    "name": "IEB Life Science Gr11",
+                    "price": 175.50
+                }
+            ]
+        }
+    ]
+}
+```
 Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
 ## Tags
