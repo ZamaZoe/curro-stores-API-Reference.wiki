@@ -54,7 +54,7 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 ````
 ### Conclusion
 
-Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All requests must include the API key in the request header. The upcoming version of this API will use an API key for authentication and authorization.
+Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All requests must include an access token in the request header. The upcoming version of this API will use an API key for authentication and authorization.
 
 # Kurro Stores REST API - Core Resources
 
