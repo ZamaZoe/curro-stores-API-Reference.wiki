@@ -10,7 +10,7 @@ Clients can use this API in production mode to access live data and services. Th
 
 For general documentation on the latest version of the Kurro API, please visit our developer portal at [Kurro developer's portal](developers.kurro.com). The portal contains comprehensive documentation on the API and its features and endpoints. Additionally, tutorials and sample codes are available to help you get started.
 
-# How to Access the Kurro API
+# How to Access Kurro API
 
 Here is the [BASE URL](https://api.kurro.com/v1/ ); you must generate an access token from the Kurro dashboard to access the API. Once you have the access token, you can make API calls to the Kurro API. For example, if you want to get a list of all your rules, you can use the following API call: /GET [secret keys](https://api.kurro.io/v1/).
 
