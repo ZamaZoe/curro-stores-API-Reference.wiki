@@ -10,7 +10,7 @@ Clients can use this API in production mode to access live data and services. Th
 
 For general documentation on the latest version of the Kurro API, please visit our developer portal at [Kurro developer's portal](developers.kurro.com). The portal contains comprehensive documentation on the API and its features and endpoints. Additionally, tutorials and sample codes are available to help you get started.
 
-# How to Access Kurro API
+# How to Access the Kurro API
 
 Here is the [BASE URL](https://api.kurro.com/v1/ ); you must generate an access token from the Kurro dashboard to access the API. Once you have the access token, you can make API calls to the Kurro API. For example, if you want to get a list of all your rules, you can use the following API call: /GET [secret keys](https://api.kurro.io/v1/).
 
@@ -18,11 +18,21 @@ Here is the [BASE URL](https://api.kurro.com/v1/ ); you must generate an access 
 
 Our API uses JSON Web Tokens ([JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs)) to authenticate the user and grant access to the requested resources. Clients sign the JWTs using the [secret key](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) (username and password). The API also uses the [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) to track the user's activity, log any changes made to the resources, and generate an audit log of all processed requests.
 
+### Sample Code for JWTs
+
 ```python api = Api(app)
     app.config["JWT_SECRET_KEY"] = "zamazoe"
     jwt = JWTManager(app)
 ``` 
+### Example: Authentication
+
+This is an example of obtaining an access token from the Kurro API. To obtain the secret key, users must register at the [api.kurro.dashboard](https://ladivinefreelancewriters.wordpress.com/2022/11/14/rest-api-with-python-and-flask/). 
+
 ### Sample Request
+
+POST https://api.kurro.com/login
+
+#### Request Body - Required 
 
 ```js 
 { 
@@ -31,9 +41,11 @@ Our API uses JSON Web Tokens ([JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wi
  }
 ``` 
 
-### Responses
+### Sample Response
 
-```200 OK```
+|Code | Description | Notes|
+|:---: |:---:|:---:|
+200 | OK |Success|  
 
 ```json 
 {
