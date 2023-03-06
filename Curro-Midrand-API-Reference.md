@@ -12,7 +12,15 @@ For general documentation on the latest version of the Kurro API, please visit o
 
 # How to Access Kurro API
 
-Here is the [BASE URL](https://api.kurro.com/v1/ ); you must generate an access token from the Kurro dashboard to access the API. Once you have the access token, you can make API calls to the Kurro API. For example, if you want to get a list of all your rules, you can use the following API call: /GET [secret keys](https://api.kurro.io/v1/).
+To access the API, you must generate an access token from the Kurro dashboard. Once you have the access token, you can make API calls to the Kurro API. 
+
+#### Example: 
+
+To get a list of all your rules, you can use the following: 
+
+Kurro Stores REST API [BASE URL](https://api.kurro.com/v1/)
+
+API call: /GET [secret keys](https://api.kurro.io/v1/).
 
 # Authentication
 
@@ -72,13 +80,15 @@ Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/H
 
 The core resources of the Kurro Stores REST API include **Stores**, **Items**, **Tags**, and ****Users****. These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers.
 
-Some of the endpoints in these resources will require authentication, depending on your account status. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has a lock icon next to the method of a particular operation. Below is the brief meaning of the locks:
+Some of the endpoints in these resources will require authentication, depending on your account status. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has one or two lock icons next to the method of a particular operation. The table below lists the brief meaning of the locks:
 
-* No lock: No authentication is required. 
-* One 🔒 Lock: Authentication is required. To make a request, the user must have authenticated within the last few days.
-* Two 🔒🔒Locks: Authentication is required, and the user must have a paid subscription.
+|Endpoint Status|Description|
+|:---|:---|
+|No Lock| No authentication required|
+| One 🔒 Lock|Authentication is required. To make a request, the user must have authenticated within the last few days.|
+|Two 🔒🔒Locks| Authentication is required, and the user must have a paid subscription.|
 
-#### Below is the list of supported REST resources in the API and endpoints under each resource. 
+# Kurro Stores REST API Endpoints. 
 
 ## Stores
 The store resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
