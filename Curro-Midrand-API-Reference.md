@@ -86,9 +86,13 @@ The core resources of the Kurro Stores REST API include:
 
 These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers.
 
+### Brief Overview of Kurro  Objects and Fields
+
+### Kurro Headers
+
 Depending on your account status, some of the endpoints in these resources will require authentication. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has one or two lock icons next to the method of a particular operation.
 
-The following table lists the meaning of the locks:
+### The following table lists the meaning of the locks:
 
 Endpoint Status|Description|
 |:---|:---|
@@ -98,7 +102,7 @@ Endpoint Status|Description|
 
 ## Kurro API Resources & Endpoints
  
-This section provides a list of all kurro supported resources and endpoints. 
+This section provides a list of all kurro-supported resources and endpoints as well as objects, fields, and headers. 
 
 ## Resource - Stores 
 
