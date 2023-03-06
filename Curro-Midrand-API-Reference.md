@@ -10,7 +10,9 @@ For general documentation on the latest version of the Kurro API, please visit o
 
 # How to Access Kurro API
 
-To interact with the API, you must generate an access token from the Kurro dashboard. Once you have the access token, you can make API calls to the Kurro API.  
+To interact with the API, you must generate an access token using the secret key from the Kurro dashboard. Once you have the access token, you can make API calls to the Kurro API.  
+
+To get the secret key, users must register at [api.kurro.dashboard](https://ladivinefreelancewriters.wordpress.com/2022/11/14/rest-api-with-python-and-flask/).
 
 #### Example: 
 
@@ -20,7 +22,7 @@ To get a list of all your rules, you can use the Kurro Stores REST API [BASE URL
 
 Our API uses JSON Web Tokens ([JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs)) to authenticate the user and grant access to the requested resources. Clients sign the JWTs using the [secret key](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) (username and password). The API also uses the [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) to track the user's activity, log any changes made to the resources, and generate an audit log of all processed requests.
 
-To get the secret key, users must register at [api.kurro.dashboard](https://ladivinefreelancewriters.wordpress.com/2022/11/14/rest-api-with-python-and-flask/).
+
 
 ### Sample Code for JWTs
 
@@ -69,8 +71,7 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 }
 ````
 ### Conclusion
-
-Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All requests must include an access token in the request header. The upcoming version of this API will use an API key for authentication and authorization.
+Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All API calls must include an access token in the request header. The upcoming version of this API will use an API key for authentication and authorization.
 
 # Kurro Core Resources
 
