@@ -76,11 +76,11 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 
 Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All requests must include an access token in the request header. The upcoming version of this API will use an API key for authentication and authorization.
 
-# Kurro Stores REST API - Core Resources
+# Core Resources
 
 The core resources of the Kurro Stores REST API include **Stores**, **Items**, **Tags**, and ****Users****. These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers.
 
-Some of the endpoints in these resources will require authentication, depending on your account status. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has one or two lock icons next to the method of a particular operation.
+Depending on your account status, some of the endpoints in these resources will require authentication. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has one or two lock icons next to the method of a particular operation.
 
 The following table lists the meaning of the locks:
 
@@ -90,9 +90,12 @@ Endpoint Status|Description|
 | One 🔒 Lock|Authentication is required. To make a request, the user must have authenticated within the last few days.|
 |Two 🔒🔒Locks| Authentication is required, and the user must have a paid subscription.|
 
-## Kurro API Endpoints. 
+## Kurro API Resources & Endpoints
+ 
+This section provides a list of all kurro supported resources and endpoints. 
 
-## Stores
+## Resource - Stores 
+
 The store resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
 
 Method | Endpoint | Description
@@ -127,7 +130,7 @@ Create a store with a name
 POST https://api.kurro.com/store
 
 - Bearer: {access token}
-- Content - Type: object
+- Content-Type: object
 - Accept: Application/json
 
 ```json
@@ -164,7 +167,7 @@ POST https://api.kurro.com/store
 
 #### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
-## Items
+## Resource - Items
 
 The Items resource provides access to a collection of items in store. It allows users to view, create, update, and delete items from the collection. The API also provides methods for searching and filtering items and strategies for sorting. The resource has a systematic hierarchical structure, with each item having a unique identifier and associated data.
 
@@ -288,7 +291,7 @@ GET /store
 ````
 #### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
-## Tags
+## Resource - Tags
 
 |Method | Endpoint | Description|
 |:--- |:---|:---|
@@ -299,7 +302,7 @@ DELETE | /item/{id}/tag/{id} | Unlink a tag from an item.
 GET | /tag/{id} | Get information about a tag given its unique id.
 DELETE | /tag/{id} | Delete a tag, which must have no associated items.
 
-## Users
+## Resource - Users
 
 |Method | Endpoint | Description|
 |:--- |:---|:---|
