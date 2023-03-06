@@ -96,7 +96,7 @@ Endpoint Status|Description|
 
 ## Kurro API Resources & Endpoints
  
-This section provides a list of all kurro-supported resources and endpoints as well as objects, fields, and headers. 
+This section presents a detailed list of supported resources and endpoints and an overview of objects, fields, and headers that this API accepts.
 
 ## Brief Overview of Kurro Objects and Fields
 
