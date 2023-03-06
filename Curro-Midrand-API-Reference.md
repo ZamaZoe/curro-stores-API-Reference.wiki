@@ -88,7 +88,7 @@ Some of the endpoints in these resources will require authentication, depending 
 | One 🔒 Lock|Authentication is required. To make a request, the user must have authenticated within the last few days.|
 |Two 🔒🔒Locks| Authentication is required, and the user must have a paid subscription.|
 
-## The API Endpoints. 
+## Kurro API Endpoints. 
 
 ## Stores
 The store resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
