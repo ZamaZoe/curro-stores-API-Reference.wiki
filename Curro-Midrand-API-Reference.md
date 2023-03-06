@@ -86,10 +86,6 @@ The core resources of the Kurro Stores REST API include:
 
 These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers.
 
-### Brief Overview of Kurro  Objects and Fields
-
-### Kurro Headers
-
 Depending on your account status, some of the endpoints in these resources will require authentication. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has one or two lock icons next to the method of a particular operation.
 
 ### The following table lists the meaning of the locks:
@@ -104,7 +100,12 @@ Endpoint Status|Description|
  
 This section provides a list of all kurro-supported resources and endpoints as well as objects, fields, and headers. 
 
-## Resource - Stores 
+## Brief Overview of Kurro Objects and Fields
+
+## Kurro Headers
+
+
+## Resources - Stores
 
 The store resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
 
@@ -115,7 +116,7 @@ POST | /store | Create a store.
 GET | /store/{id} | Get a single store, given its unique id.
 DELETE | /store/{id} | Delete a store, given its unique id.
 
-## Example: How to Create a Store
+### Example: How to Create a Store
 
 Create a store
 
