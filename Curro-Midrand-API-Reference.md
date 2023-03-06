@@ -2,8 +2,6 @@
 
 Kurro API enables developers to quickly and efficiently build powerful **store-related applications** using well-defined **resources** and **parameters**, providing an easy-to-use interface for creating, reading, updating, and deleting store resources. It uses a simplified version of the Representational State Transfer ([REST](https://en.wikipedia.org/wiki/Representational_state_transfer)) architecture to allow for easy integration with other applications and services. Accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies, returns [JSON-encoded](http://www.json.org/) responses, and uses standard HTTP response codes.
 
-
-
 Kurro API also provides [authentication](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs), authorization, and encryption tools, ensuring that data is secure and access is restricted to authenticated users only. It also offers robust logging capabilities for tracking API usage and performance. These features make Kurro API an excellent choice for developers looking to quickly and easily build store-related applications.
 
 Clients can use this API in production mode to access live data and services. The [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) obtained to authenticate the requests determines whether the request is in development or production mode.
@@ -12,19 +10,17 @@ For general documentation on the latest version of the Kurro API, please visit o
 
 # How to Access Kurro API
 
-To access the API, you must generate an access token from the Kurro dashboard. Once you have the access token, you can make API calls to the Kurro API. 
+To interact with the API, you must generate an access token from the Kurro dashboard. Once you have the access token, you can make API calls to the Kurro API.  
 
 #### Example: 
 
-To get a list of all your rules, you can use the following: 
-
-Kurro Stores REST API [BASE URL](https://api.kurro.com/v1/)
-
-API call: /GET [secret keys](https://api.kurro.io/v1/).
+To get a list of all your rules, you can use the Kurro Stores REST API [BASE URL](https://api.kurro.com/v1/), then API call: /GET [secret keys](https://api.kurro.io/v1/).
 
 # Authentication
 
 Our API uses JSON Web Tokens ([JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs)) to authenticate the user and grant access to the requested resources. Clients sign the JWTs using the [secret key](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) (username and password). The API also uses the [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) to track the user's activity, log any changes made to the resources, and generate an audit log of all processed requests.
+
+To get the secret key, users must register at [api.kurro.dashboard](https://ladivinefreelancewriters.wordpress.com/2022/11/14/rest-api-with-python-and-flask/).
 
 ### Sample Code for JWTs
 
@@ -34,7 +30,7 @@ Our API uses JSON Web Tokens ([JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wi
 ``` 
 ### Example: Authentication
 
-This is an example of obtaining an access token from the Kurro API. To obtain the secret key, users must register at the [api.kurro.dashboard](https://ladivinefreelancewriters.wordpress.com/2022/11/14/rest-api-with-python-and-flask/). 
+Here is an example of how you can get an access token from the Kurro API: 
 
 ### Sample Request
 
@@ -78,15 +74,16 @@ Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/H
 
 # Kurro Core Resources
 
-The core resources of the Kurro Stores REST API include:
-* **Stores**
-* **Items** 
-* **Tags** 
-* **Users** 
+The core resources of the Kurro Stores REST API comprise the following list:
+
+* Stores
+* Items
+* Tags
+* Users
 
 These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers.
 
-Depending on your account status, some of the endpoints in these resources will require authentication. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has one or two lock icons next to the method of a particular operation.
+Some endpoints in these resources will require authentication depending on your account status. The paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has one or two lock icons next to the operation method.
 
 ### The following table lists the meaning of the locks:
 
