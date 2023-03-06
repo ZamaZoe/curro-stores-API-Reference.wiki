@@ -116,7 +116,7 @@ DELETE |/store/{id} | Delete a store, given its unique id.
 
 ### Example: How to Create a Store
 
-Create a store
+This is an example of how to add a store to a web application using the POST method operation. 
 
 ### URL
 
@@ -130,9 +130,8 @@ POST https://api.kurro.com/store
 |Content-Type|The format of the data type|Required|Object|
 |Accept|The format of the returned data|required|application/json|
 
-### POST or PUT Body 
-
-Create a store with a name
+### POST or PUT Body - Required
+Add a store name 
 
 ### Sample Request
 
@@ -147,7 +146,6 @@ POST https://api.kurro.com/store
     "name": "Kurro Midrand"
 }
 ```
-
 ### Response
 
 |Element|Description|Type|Notes|
