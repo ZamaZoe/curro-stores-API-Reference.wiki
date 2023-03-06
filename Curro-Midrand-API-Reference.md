@@ -76,9 +76,15 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 
 Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All requests must include an access token in the request header. The upcoming version of this API will use an API key for authentication and authorization.
 
-# Core Resources
+# Kurro Core Resources
 
-The core resources of the Kurro Stores REST API include **Stores**, **Items**, **Tags**, and ****Users****. These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers.
+The core resources of the Kurro Stores REST API include:
+* **Stores**
+* **Items** 
+* **Tags** 
+* **Users** 
+
+These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers.
 
 Depending on your account status, some of the endpoints in these resources will require authentication. Paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has one or two lock icons next to the method of a particular operation.
 
@@ -164,8 +170,6 @@ POST https://api.kurro.com/store
 |409|Conflict|Store with that name already exists|
 |405|Method Not Allowed|
 |422|Unproccessable Entity|
-
-#### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
 ## Resource - Items
 
@@ -312,6 +316,9 @@ POST | /login | Get a JWT given an email and password.
 🔒POST | /refresh | Get a fresh JWT given a refresh JWT.
 GET | /user/{user_id} | (dev-only) Get info about a user given their ID.
 DELETE | /user/{user_id} | (dev-only) Delete a user given their ID.
+
+
+### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
 ## API Improvements
  
