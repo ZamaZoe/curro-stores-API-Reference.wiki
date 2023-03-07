@@ -22,8 +22,6 @@ To get a list of all your rules, you can use the Kurro Stores REST API [BASE URL
 
 Our API uses JSON Web Tokens ([JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs)) to authenticate the user and grant access to the requested resources. Clients sign the JWTs using the [secret key](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) (username and password). The API also uses the [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) to track the user's activity, log any changes made to the resources, and generate an audit log of all processed requests.
 
-
-
 ### Sample Code for JWTs
 
 ```python api = Api(app)
@@ -114,15 +112,22 @@ POST |/store | Create a store.
 GET |/store/{id} | Get a single store, given its unique id.
 DELETE |/store/{id} | Delete a store, given its unique id.
 
-### Example: How to Create a Store
+## Example: 
 
-This is an example of how to add a store to a web application using the POST method operation. 
+### How to Add Stores
+
+* This is an example of how to add stores to a web application, each with a name and a list of stocked items.
+* [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **POST**.
 
 ### URL
+
+This is the BASE URL for Kurro Stores REST API.
 
 POST https://api.kurro.com/store
 
 ### Headers
+
+This table lists the header types accepted by this API.
 
 |Header Name|Description|Required|Values|
 |:---|:---|:---|:---|
@@ -131,7 +136,8 @@ POST https://api.kurro.com/store
 |Accept|The format of the returned data|required|application/json|
 
 ### POST or PUT Body - Required
-Add a store name 
+
+Create stores, each with a name and a list of stocked items.
 
 ### Sample Request
 
@@ -147,6 +153,8 @@ POST https://api.kurro.com/store
 }
 ```
 ### Response
+
+This table lists the various kinds of parameters returned by the response body.
 
 |Element|Description|Type|Notes|
 |:---|:---|:---|:---|
@@ -164,6 +172,8 @@ POST https://api.kurro.com/store
 
 ### Status Code for Responses
 
+This table outlines the expected responses and potential error codes. 
+ 
 |Code|Description|Notes|
 |:---:|:---|:---|
 |200|OK|Successful|
@@ -173,8 +183,7 @@ POST https://api.kurro.com/store
 |422|Unproccessable Entity|
 
 ## Resource - Items
-
-The Items resource provides access to a collection of items in store. It allows users to view, create, update, and delete items from the collection. The API also provides methods for searching and filtering items and strategies for sorting. The resource has a systematic hierarchical structure, with each item having a unique identifier and associated data.
+The Items (stock) resource provides access to a collection of items in the store. It allows users to view, create, update, and delete items from the store. The API also provides methods for searching and filtering items and strategies for sorting. The resource has a systematic hierarchical structure, with each item having a unique identifier and associated data.
 
 The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
 
@@ -186,19 +195,25 @@ Method | Endpoint | Description|
 PUT |/item/{id} | Update an item given its unique id. The item name or price can be given in the body of the request.
 🔒DELETE |/item/{id} | Delete an item given its unique id.
 
+## Examples: 
 
-## Example: How to create items in store
+### How to Add Items in a Store
+* Here is an example of how to add a stock of items to a store. The items must include only a name and price.
+* [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **POST**.        
 
 ### URL 
+This is the BASE URL for Kurro Stores REST API.
 
 POST https://api.kurro.com/store/Kurro02%Midrand/item/
 
 ### Headers
 
-Header Name | Description | Required | Values
+This table lists the header types accepted by this API
+
+|Header Name | Description | Required | Values
 -- | -- | -- | --
 Bearer | Access token | Required | See Authorization section
-Content-Type | The format of the data type | Required | Object
+Content-Type | The format of the data type | Required | Array
 Accept | The format of the returned data | required | application/json
 
 ### POST or PUT Body
@@ -222,6 +237,8 @@ POST https://api.kurro.com/store/Kurro02%Midrand/item/
 
 ### Response 
 
+This table list the type of parameters returned from the response body. 
+
 |Element|Description|Type|Notes|
 |:---|:---|:---|:---|
 |name|Name of the new item|String|
@@ -236,7 +253,7 @@ POST https://api.kurro.com/store/Kurro02%Midrand/item/
 }
 ```
 
-## Retrieve all stores and their items
+## How to Retrieve all stores and their items
 
 ### Request
 
