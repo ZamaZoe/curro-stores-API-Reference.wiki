@@ -1,5 +1,4 @@
 # Introduction
-
 Kurro API enables developers to quickly and efficiently build powerful **store-related applications** using well-defined **resources** and **parameters**, providing an easy-to-use interface for creating, reading, updating, and deleting store resources. It uses a simplified version of the Representational State Transfer ([REST](https://en.wikipedia.org/wiki/Representational_state_transfer)) architecture to allow for easy integration with other applications and services. Accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies, returns [JSON-encoded](http://www.json.org/) responses, and uses standard HTTP response codes.
 
 Kurro API also provides [authentication](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs), authorization, and encryption tools, ensuring that data is secure and access is restricted to authenticated users only. It also offers robust logging capabilities for tracking API usage and performance. These features make Kurro API an excellent choice for developers looking to quickly and easily build store-related applications.
@@ -9,17 +8,14 @@ Clients can use this API in production mode to access live data and services. Th
 For general documentation on the latest version of the Kurro API, please visit our developer portal at [Kurro developer's portal](developers.kurro.com). The portal contains comprehensive documentation on the API and its features and endpoints. Additionally, tutorials and sample codes are available to help you get started.
 
 # How to Access Kurro API
-
 To interact with the API, you must generate an access token using the secret key from the Kurro dashboard. Once you have the access token, you can make API calls to the Kurro API.  
 
 To get the secret key, users must register at [api.kurro.dashboard](https://ladivinefreelancewriters.wordpress.com/2022/11/14/rest-api-with-python-and-flask/).
 
 #### Example: 
-
 To get a list of all your rules, you can use the Kurro Stores REST API [BASE URL](https://api.kurro.com/v1/), then API call: /GET [secret keys](https://api.kurro.io/v1/).
 
 # Authentication
-
 Our API uses JSON Web Tokens ([JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs)) to authenticate the user and grant access to the requested resources. Clients sign the JWTs using the [secret key](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs) (username and password). The API also uses the [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) to track the user's activity, log any changes made to the resources, and generate an audit log of all processed requests.
 
 ### Sample Code for JWTs
@@ -29,11 +25,9 @@ Our API uses JSON Web Tokens ([JWTs](https://github.com/ZamaZoe/Kurro-dev-ops/wi
     jwt = JWTManager(app)
 ``` 
 ### Example: Authentication
-
 Here is an example of how you can get an access token from the Kurro API: 
 
 ### Sample Request
-
 POST https://api.kurro.com/login
 
 #### Request Body - Required 
@@ -60,7 +54,6 @@ POST https://api.kurro.com/login
 ```
 
 ### Token Refreshing
-
 To refresh an access token, users must send a POST request to the /refresh endpoint with their refresh token in the body. The API will then respond with a new access token and [refresh token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/refresh-token). The user can then access the API end using the new access token.
 
 ````json
@@ -72,7 +65,6 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All API calls must include an access token in the request header. The upcoming version of this API will use an API key for authentication and authorization.
 
 # Kurro Core Resources
-
 The core resources of the Kurro Stores REST API comprise the following list:
 
 * Stores
@@ -93,16 +85,14 @@ Endpoint Status|Description|
 |Two 🔒🔒Locks| Authentication is required, and the user must have a paid subscription.|
 
 ## Kurro API Resources & Endpoints
- 
 This section presents a detailed list of supported resources and endpoints and an overview of objects, fields, and headers that this API accepts.
 
-## Brief Overview of Kurro Objects and Fields
+## Overview of Kurro Objects and Fields
 
 ## Kurro Headers
 
 
 ## Resources - Stores
-
 The store resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
 
 Method | Endpoint | Description
@@ -113,20 +103,16 @@ GET |/store/{id} | Get a single store, given its unique id.
 DELETE |/store/{id} | Delete a store, given its unique id.
 
 ## Example: 
-
 ### How to Add Stores
-
 * This is an example of how to add stores to a web application, each with a name and a list of stocked items.
 * [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **POST**.
 
 ### URL
-
 This is the BASE URL for Kurro Stores REST API.
 
 POST https://api.kurro.com/store
 
 ### Headers
-
 This table lists the header types accepted by this API.
 
 |Header Name|Description|Required|Values|
@@ -136,11 +122,9 @@ This table lists the header types accepted by this API.
 |Accept|The format of the returned data|required|application/json|
 
 ### POST or PUT Body - Required
-
 Create stores, each with a name and a list of stocked items.
 
 ### Sample Request
-
 POST https://api.kurro.com/store
 
 - Bearer: {access token}
@@ -153,7 +137,6 @@ POST https://api.kurro.com/store
 }
 ```
 ### Response
-
 This table lists the various kinds of parameters returned by the response body.
 
 |Element|Description|Type|Notes|
@@ -171,7 +154,6 @@ This table lists the various kinds of parameters returned by the response body.
 ```
 
 ### Status Code for Responses
-
 This table outlines the expected responses and potential error codes. 
  
 |Code|Description|Notes|
@@ -207,7 +189,6 @@ This is the BASE URL for Kurro Stores REST API.
 POST https://api.kurro.com/store/Kurro02%Midrand/item/
 
 ### Headers
-
 This table lists the header types accepted by this API
 
 |Header Name | Description | Required | Values
@@ -217,7 +198,6 @@ Content-Type | The format of the data type | Required | Array
 Accept | The format of the returned data | required | application/json
 
 ### POST or PUT Body
-
 Create an item in-store {Kurro Midrand}
 
 ### Sample Request
@@ -236,7 +216,6 @@ POST https://api.kurro.com/store/Kurro02%Midrand/item/
 ```
 
 ### Response 
-
 This table list the type of parameters returned from the response body. 
 
 |Element|Description|Type|Notes|
