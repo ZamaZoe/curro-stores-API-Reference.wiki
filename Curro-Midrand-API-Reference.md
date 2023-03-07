@@ -85,7 +85,7 @@ Endpoint Status|Description|
 |Two 🔒🔒Locks| Authentication is required, and the user must have a paid subscription.|
 
 ## Kurro API Resources & Endpoints
-This section presents a detailed list of supported resources and endpoints and an overview of objects, fields, and headers that this API accepts.
+This section presents a detailed list of supported resources and endpoints; an overview of objects, fields, and headers that this API accepts.
 
 ## Overview of Kurro Objects and Fields
 
@@ -93,7 +93,7 @@ This section presents a detailed list of supported resources and endpoints and a
 
 
 ## Resources - Stores
-The store resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
+The store resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and the base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
 
 Method | Endpoint | Description
 |:--- |:--- |:---|
@@ -133,7 +133,7 @@ POST https://api.kurro.com/store
 
 ```json
 {
-    "name": "Kurro Midrand"
+    "name": "string"
 }
 ```
 ### Response
@@ -146,14 +146,29 @@ This table lists the various kinds of parameters returned by the response body.
 
 ### Sample Response
 
+##### Status Code: 201 - Successfully Created
 ```json
 {
-    "name": "Kurro Midrand",
-    "items": []
+  "tags": [
+    {
+      "id": 0,
+      "name": "string"
+    }
+  ],
+  "items": [
+    {
+      "price": 0,
+      "id": 0,
+      "name": "string"
+    }
+  ],
+  "id": 0,
+  "name": "string"
 }
+
 ```
 
-### Status Code for Responses
+### Status Code for Responses{**FIX THIS!!**}
 This table outlines the expected responses and potential error codes. 
  
 |Code|Description|Notes|
@@ -179,8 +194,8 @@ PUT |/item/{id} | Update an item given its unique id. The item name or price can
 
 ## Examples: 
 
-### How to Add Items in a Store
-* Here is an example of how to add a stock of items to a store. The items must include only a name and price.
+### 1. How to Add Items in a Store
+* Here is an example of how to add a stock of items to a store. The items must include a name, price and store id.
 * [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **POST**.        
 
 ### URL 
@@ -214,7 +229,6 @@ POST https://api.kurro.com/store/Kurro02%Midrand/item/
     "price": 175.50
 }
 ```
-
 ### Response 
 This table list the type of parameters returned from the response body. 
 
@@ -222,26 +236,50 @@ This table list the type of parameters returned from the response body.
 |:---|:---|:---|:---|
 |name|Name of the new item|String|
 |price|amount of the item price|number|
+|store_id|The store id|integer|
 
 ### Sample Response
-
 ```json
 {
     "name": "IEB Life Science Gr11",
-    "price": 175.50
+    "price": 175.50;
+    "store_id": 1
 }
 ```
 
-## How to Retrieve all stores and their items
+## 2. How to Retrieve a List of All Stores and Their Items
+* The following example shows how to retrieve a list of all stores and their items.
+* [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **GET**. 
 
-### Request
+### URL 
+GET https://api.kurro.com/store
 
-```json
-GET /store
-```
+### Query Parameters - Not Required
+### Headers
+|Header Name|Description|Required|Values|
+|:---|:---|:---|:---|
+|Bearer|Access Token|Required|See authentication section|
+|Accept|The format of the returned data|Optional|application/json, application/xml, the default is application/json|
+
+### Sample Request
+GET https://api.kurro.com/store
+
+Bearer: {access token}}
+Accept: application/json
 
 ### Response
+This table list the type of parameters returned from the response body.
 
+|Element| Description|Type|Notes|
+|:---|:---|:---|:---|
+|Stores[Top Level]|The list of stores|Object|
+|name|The store name|string|
+|Items[SecondLevel]|The list of items in a store|Array|
+|name|The Item name|string|
+|price|Price of an item|number|
+|store_id| The store id|integer|
+
+### Sample Response
 ```json
 {
     "stores": [
@@ -250,7 +288,8 @@ GET /store
             "items": [
                 {
                     "name": "IEB Life Science Gr11",
-                    "price": 175.50
+                    "price": 175.50,
+                    "store_id":1
                 }
             ]
         }
@@ -258,10 +297,10 @@ GET /store
 }
 ```
 
-## Get a particular store
+## 3. Get a particular store
 ### Request
 
-`GET /store/My Store`
+`GET /store/Kurro Midrand`
 
 ### Response
 ```json
