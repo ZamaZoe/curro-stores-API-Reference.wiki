@@ -137,7 +137,7 @@ POST https://api.kurro.com/store
 }
 ```
 ### Response
-This table lists the various kinds of parameters returned by the response body.
+This table lists varoius types of parameters returned by the response body.
 
 |Element|Description|Type|Notes|
 |:---|:---|:---|:---|
