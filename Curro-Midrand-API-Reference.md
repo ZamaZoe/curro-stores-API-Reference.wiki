@@ -142,8 +142,8 @@ This table lists varoius types of parameters returned by the response body.
 |Element|Description|Type|Notes|
 |:---|:---|:---|:---|
 |tags[top level]|category of items and stores|Array|
-| id|tag id|number|indentation under tags|
-| name|name of the tags|string|indentation under tags|
+|id|tag id|number|indentation under tags|
+|name|name of the tags|string|indentation under tags|
 |items [second level]|The items in a store| Array|
 |price| The item price| number|indentation under items|
 |id| The item id| integer|indentation under items|
@@ -200,7 +200,7 @@ PUT |/item/{id} | Update an item given its unique id. The item name or price can
 
 ## Examples: 
 
-### 1. How to Add Items in a Store
+### 1. How to Add Items to a Store
 * Here is an example of how to add a stock of items to a store. The items must include a name, price and store id.
 * [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **POST**.        
 
@@ -231,8 +231,9 @@ POST https://api.kurro.com/store/Kurro02%Midrand/item/
 
 ```json
 {
-    "name": "IEB Life Science Gr11",
-    "price": 175.50
+  "price": 0,
+  "name": "string",
+  "store_id": 0
 }
 ```
 ### Response 
@@ -240,25 +241,42 @@ This table list the type of parameters returned from the response body.
 
 |Element|Description|Type|Notes|
 |:---|:---|:---|:---|
-|name|Name of the new item|String|
-|price|amount of the item price|number|
-|store_id|The store id|integer|
+|price|The item price|number|
+|name|The item name|string|
+|id|The item unique id|integer|
+|tags|The item tags|Array|
+|id| The item tag unique id|integer| indentation under tags|
+|name|The item tag name|string| indentation under tags|
+|store|The store for the items|object|
+|id| The store unique id|integer|indentation under store|
+|name| The store name|string|indentation under store|
 
 ### Sample Response
+##### Status Code: 201 - Successfully Created
 ```json
 {
-    "name": "IEB Life Science Gr11",
-    "price": 175.50;
-    "store_id": 1
+  "price": 0,
+  "name": "string",
+  "id": 0,
+  "tags": [
+    {
+      "id": 0,
+      "name": "string"
+    }
+  ],
+  "store": {
+    "id": 0,
+    "name": "string"
+  }
 }
 ```
 
-## 2. How to Retrieve a List of All Stores and Their Items
-* The following example shows how to retrieve a list of all stores and their items.
+## 2. How to Retrieve a List of All Items in a Store ?
+* The following example shows how to retrieve a list of all items added to the store.
 * [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **GET**. 
 
 ### URL 
-GET https://api.kurro.com/store
+GET https://api.kurro.com/item
 
 ### Query Parameters - Not Required
 ### Headers
@@ -268,7 +286,7 @@ GET https://api.kurro.com/store
 |Accept|The format of the returned data|Optional|application/json, application/xml, the default is application/json|
 
 ### Sample Request
-GET https://api.kurro.com/store
+GET https://api.kurro.com/item
 
 Bearer: {access token}}
 Accept: application/json
@@ -278,64 +296,103 @@ This table list the type of parameters returned from the response body.
 
 |Element| Description|Type|Notes|
 |:---|:---|:---|:---|
-|Stores[Top Level]|The list of stores|Object|
-|name|The store name|string|
-|Items[SecondLevel]|The list of items in a store|Array|
-|name|The Item name|string|
-|price|Price of an item|number|
-|store_id| The store id|integer|
+|price|The item price|number|
+|name|The item name|string|
+|id|The item id|integer|
+|tags[second level]|The item tag name|array|
+|id|The item tag id|integer| indentation under tags|
+|name| The item tag name|string|indebnation under tags|
+|store [lower level]|information about the store|object|
+|id| The store id| integer| indentation under store|
+|name| The store name| string| indentation under store|
 
 ### Sample Response
+##### Status Code: 200 - Success
 ```json
-{
-    "stores": [
-        {
-            "name": "Kurro Midrand",
-            "items": [
-                {
-                    "name": "IEB Life Science Gr11",
-                    "price": 175.50,
-                    "store_id":1
-                }
-            ]
-        }
-    ]
-}
-```
-
-## 3. Get a particular store
-### Request
-
-`GET /store/Kurro Midrand`
-
-### Response
-```json
-{
-    "name": "Kurro Midrand",
-    "items": [
-        {
-            "name": "IEB Life Science Gr11",
-            "price": 175.50
-        }
-    ]
-}
-```
-## Get only items in a store
-
-### Request
-
-`GET /store/Kurro Midrand/item`
-
-### Response
-````json
 [
-    {
-        "name": "IEB Life Science Gr11",
-        "price": 175.50
+  {
+    "price": 0,
+    "name": "string",
+    "id": 0,
+    "tags": [
+      {
+        "id": 0,
+        "name": "string"
+      }
+    ],
+    "store": {
+      "id": 0,
+      "name": "string"
     }
+  }
 ]
-````
-#### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
+```
+
+## 3. How to Retrieve an Item with A Speicific ID??
+This shows an example of how to retrieve an item in store using a its given id. 
+### URL 
+GET https://api.kurro.com/item/{item_id}
+where {item_id} is the ID of the item (product) in a store
+
+### Path Parameters
+|Parameter|Description|Type|Required|
+|:---|:---|:---|:---|
+|item_id|The item unique id|integer|required|
+
+### Headers
+|Header Name|Description|Required|Values|
+|:---|:---|:---|:---|
+|Bearer|Access token|Required|See Authorization section|
+|Accept|The format of the returned data|Required|application/json|
+
+### Sample Request
+GET https://api.kurro.com/item/{item_id}
+Bearer: {access token}
+Accept: application/json
+
+### Response
+|Element|Description|Type|Notes|
+|:---|:---|:---|:---|
+|price| The item price|number|
+|name|The item name|string|
+|id| The item unique id| integer|
+|tags|The item tags|Array|
+|id| The item tag unique id| integer| indentation under tags|
+|name| The item tag name|stirng| indentation under tags|
+|store| The store which the items belong|Object|
+|id| The store unique id|integer| indentation unde store|
+|name|The store name| string| indentation under store|
+
+### Response
+##### Status Code: 200 - Success
+```json
+{
+  "price": 0,
+  "name": "string",
+  "id": 0,
+  "tags": [
+    {
+      "id": 0,
+      "name": "string"
+    }
+  ],
+  "store": {
+    "id": 0,
+    "name": "string"
+  }
+}
+```
+
+### Status Code for Responses{**FIX THIS!!**}
+This table outlines the expected responses and potential error codes. 
+ 
+|Code|Description|Notes|
+|:---:|:---|:---|
+|200|OK|Successful|
+|201|OK|Successful Created|
+|409|Conflict|Store with that name already exists|
+|405|Method Not Allowed|
+|422|Unproccessable Entity|
 
 ## Resource - Tags
 
@@ -358,7 +415,6 @@ POST |/login | Get a JWT given an email and password.
 🔒POST |/refresh | Get a fresh JWT given a refresh JWT.
 GET |/user/{user_id} | (dev-only) Get info about a user given their ID.
 DELETE |/user/{user_id} | (dev-only) Delete a user given their ID.
-
 
 ### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
