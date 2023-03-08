@@ -122,7 +122,7 @@ This table lists the header types accepted by this API.
 |Accept|The format of the returned data|required|application/json|
 
 ### POST or PUT Body - Required
-Create stores, each with a name and a list of stocked items.
+Add a store name.
 
 ### Sample Request
 POST https://api.kurro.com/store
@@ -141,11 +141,17 @@ This table lists varoius types of parameters returned by the response body.
 
 |Element|Description|Type|Notes|
 |:---|:---|:---|:---|
-|name|Name of the new store|String|
-|items|name of the items created in store|Array|
+|tags[top level]|category of items and stores|Array|
+| id|tag id|number|indentation under tags|
+| name|name of the tags|string|indentation under tags|
+|items [second level]|The items in a store| Array|
+|price| The item price| number|indentation under items|
+|id| The item id| integer|indentation under items|
+|name| The item name| string|indentation under items|
+|id| The store id| integer|
+|name| The store name|string|
 
 ### Sample Response
-
 ##### Status Code: 201 - Successfully Created
 ```json
 {
