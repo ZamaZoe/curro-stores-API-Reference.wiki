@@ -360,7 +360,7 @@ Accept: application/json
 |id| The store unique id|integer| indentation unde store|
 |name|The store name| string| indentation under store|
 
-### Response
+### Sample Response
 ##### Status Code: 200 - Success
 ```json
 {
@@ -415,7 +415,7 @@ GET |/user/{user_id} | (dev-only) Get info about a user given their ID.
 DELETE |/user/{user_id} | (dev-only) Delete a user given their ID.
 
 ## Exapmles: 
-### 1. How to Add users to the Stores Database
+### 1. How to Add Users to the Stores Database
 * This is an example of how to add new users to Kurro API?
 * [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: POST.
 
@@ -461,12 +461,55 @@ POST https://api.kurro.com/register
 }
 ```
 ### 2.How to Retrieve Specific Users
+* This endpoint will return a list of all users in the system.
+* This is an example shows how a specific user using their unique id. 
+* [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: GET.
+### URL 
+GET https://api.kurro.com/user/{user_id}
 
-GET /user/{user_id}
+### Path Parameters
+|Parameter|Description|Type|Required|
+|:---|:---|:---|:---|
+|user_id|The user unique id|integer|required|
 
-GET /users
+### Headers
+|Header Name|Description|Required|Values|
+|:---|:---|:---|:---|
+|Bearer|Access token|Required|See Authorization section|
+|Accept|The format of the returned data|Required|application/json|
 
-This endpoint will return a list of all users in the system.
+### Sample Request
+GET https://api.kurro.com/user/{user_id}
+
+* Bearer: {access token}
+* Accept: application/json
+
+### Response
+|Element|Description|Type|Notes|
+|:---|:---|:---|:---|
+|username|The user log in name|string|
+|password|The user loggin password|string|
+|id|The user unique id| integer|
+
+### Sample Response
+##### Status Code: 200 - Success
+```json
+{
+  "username": "string",
+  "password": "string",
+  "id": 0
+}
+```
+### Status Code for Responses{**FIX THIS!!**}
+This table outlines the expected responses and potential error codes. 
+
+|Code|Description|Notes|
+|:---:|:---|:---|
+|200|OK|Successful|
+|201|OK|User Successful Created|
+|409|Conflict|User with that name already exists|
+|405|Method Not Allowed|
+|422|Unproccessable Entity|
 
 ### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
