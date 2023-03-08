@@ -415,18 +415,58 @@ GET |/user/{user_id} | (dev-only) Get info about a user given their ID.
 DELETE |/user/{user_id} | (dev-only) Delete a user given their ID.
 
 ## Exapmles: 
+### 1. How to Add users to the Stores Database
+* This is an example of how to add new users to Kurro API?
+* [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: POST.
+
+### URL
+POST https://api.kurro.com/register
+
+### Parameters
+No parameters required
+
+### Headers 
+|Header Name | Description | Required | Values
+-- | -- | -- | --
+Bearer | Access token | Required | See Authorization section|
+Content-Type | The format of the data type | Required |object|
+Accept | The format of the returned data |optional| application/json or application/xml. Default is application/json|
+
+### Request Body - POST
+New user regestration requires the username, email and password.
+
+### Sample Request
+POST https://api.kurro.com/register
+
+- Bearer: {access token}
+- Content-Type: Object
+- Accept: Application/json
+
+```json
+{
+  "username": "string",
+  "password": "string",
+  "email": "string"
+}
+```
+### Response
+|Code|Description|Links|
+|:---:|:---|:---|
+|201|Created Successfully|
+
+### Sample Response 
+```json
+{
+  "message": "User Succefully Created."
+}
+```
+### 2.How to Retrieve Specific Users
+
+GET /user/{user_id}
 
 GET /users
 
 This endpoint will return a list of all users in the system.
-
-POST /users
-
-This endpoint will create a new user in the system.
-
-PUT /users/{id}
-
-
 
 ### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
