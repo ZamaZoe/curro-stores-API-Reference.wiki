@@ -38,11 +38,10 @@ POST https://api.kurro.com/login
         "password": "1234"
  }
 ``` 
-
 ### Sample Response
-
 |Code | Description | Notes|
 |:---: |:---:|:---:|
+
 200 | OK |Success|  
 
 ```json 
@@ -50,9 +49,7 @@ POST https://api.kurro.com/login
  "access_token": 
 "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNjc2MzcyMDUyLCJqdGkiOiJhODBjNTRiMy0yNDdhLTRhNmQtYjY1ZS1iYTAwNjUwOTJjMzIiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoxNSwibmJmIjoxNjc2MzcyMDUyLCJleHAiOjE2NzYzNzI5NTIsImlzX2FkbWluIjpmYWxzZX0.MgZH138v7wIE87ecghvKr033btqBMvWCiGhfPxSazWU",
 }
-
 ```
-
 ### Token Refreshing
 To refresh an access token, users must send a POST request to the /refresh endpoint with their refresh token in the body. The API will then respond with a new access token and [refresh token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/refresh-token). The user can then access the API end using the new access token.
 
@@ -406,6 +403,7 @@ GET |/tag/{id} | Get information about a tag given its unique id.
 DELETE |/tag/{id} | Delete a tag, which must have no associated items.
 
 ## Resource - Users
+Kurro API provides a secure way to manage user accounts and access user data. Developers can use this API to create new user accounts, retrieve user information, update user information, and delete user accounts. 
 
 |Method | Endpoint | Description|
 |:--- |:---|:---|
@@ -415,6 +413,20 @@ POST |/login | Get a JWT given an email and password.
 🔒POST |/refresh | Get a fresh JWT given a refresh JWT.
 GET |/user/{user_id} | (dev-only) Get info about a user given their ID.
 DELETE |/user/{user_id} | (dev-only) Delete a user given their ID.
+
+## Exapmles: 
+
+GET /users
+
+This endpoint will return a list of all users in the system.
+
+POST /users
+
+This endpoint will create a new user in the system.
+
+PUT /users/{id}
+
+
 
 ### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
