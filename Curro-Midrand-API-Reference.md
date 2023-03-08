@@ -104,6 +104,25 @@ DELETE |/store/{id} | Delete a store, given its unique id.
 * This is an example of how to add stores to a web application, each with a name and a list of stocked items.
 * [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **POST**.
 
+###  Sample Code
+```python
+@blp.arguments(StoreSchema)
+    @blp.response(201, StoreSchema)
+    def post(cls, store_data):
+        store = StoreModel(**store_data)
+        try:
+            db.session.add(store)
+            db.session.commit()
+        except IntegrityError:
+            abort(
+                400,
+                message="A store with that name already exists.",
+                )
+        except SQLAlchemyError:
+                abort(500, message="An error occurred creating the store.")
+        return store
+```
+
 ### URL
 This is the BASE URL for Kurro Stores REST API.
 
@@ -204,7 +223,7 @@ PUT |/item/{id} | Update an item given its unique id. The item name or price can
 ### URL 
 This is the BASE URL for Kurro Stores REST API.
 
-POST https://api.kurro.com/store/Kurro02%Midrand/item/
+POST https://api.kurro.com/store/Kurro02%Stores/item/
 
 ### Headers
 This table lists the header types accepted by this API
@@ -392,6 +411,9 @@ This table outlines the expected responses and potential error codes.
 |422|Unproccessable Entity|
 
 ## Resource - Tags
+The Kurro API allows developers to access and integrate the functionality of tags with other applications and websites. The API allows users to create, delete, and manage tags and tag groups. It also enables users to perform searches and filtering.
+
+The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
 
 |Method | Endpoint | Description|
 |:--- |:---|:---|
@@ -402,8 +424,120 @@ DELETE |/item/{id}/tag/{id} | Unlink a tag from an item.
 GET |/tag/{id} | Get information about a tag given its unique id.
 DELETE |/tag/{id} | Delete a tag, which must have no associated items.
 
+## Examples: 
+
+### 1. How to Add Tags to the Store Items
+POST /store/{store_id}/tag
+
+### Path Parameters
+Name | Description
+-- | --
+store_id *integer(path) |  
+
+### Request body Required
+
+Sample Request
+POST https: 
+
+```json
+{
+  "name": "string",
+  "store_id": 0
+}
+```
+### Sample Response
+```json
+{
+  "items": [
+    {
+      "name": "string",
+      "id": 0,
+      "price": 0
+    }
+  ],
+  "store": {
+    "name": "string",
+    "id": 0
+  },
+  "name": "string",
+  "id": 0
+}
+```
+### 2. How to Add Spacific Tags for Speicfic Items
+POST /item/{item_id}/tag/{tag_id}
+
+### Path Parameters
+Name | Description
+-- | --
+tag_id *integer(path) |  
+item_id *integer(path) |  
+
+### Sample Response
+|Code|Description|
+|:---|:---|
+201 | Created
+
+```json
+{
+  "items": [
+    {
+      "name": "string",
+      "id": 0,
+      "price": 0
+    }
+  ],
+  "store": {
+    "name": "string",
+    "id": 0
+  },
+  "name": "string",
+  "id": 0
+}
+```
+
+### 3. How to Retrieve Specific Tags for a Particualr Items
+### Query Parameters
+GET/store/{store_id}/tag
+
+Name | Description
+-- | --
+store_id *integer(path) |  
+
+### Response
+```json
+[
+  {
+    "items": [
+      {
+        "name": "string",
+        "id": 0,
+        "price": 0
+      }
+    ],
+    "store": {
+      "name": "string",
+      "id": 0
+    },
+    "name": "string",
+    "id": 0
+  }
+]
+```
+### Status Code for Responses{**FIX THIS!!**}
+This table outlines the expected responses and potential error codes. 
+
+|Code|Description|Notes|
+|:---:|:---|:---|
+|200|OK|Successful|
+|201|OK|User Successful Created|
+|409|Conflict|User with that name already exists|
+|405|Method Not Allowed|
+|422|Unproccessable Entity|
+
 ## Resource - Users
 Kurro API provides a secure way to manage user accounts and access user data. Developers can use this API to create new user accounts, retrieve user information, update user information, and delete user accounts. 
+
+The following table lists each endpoint's method and base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
 
 |Method | Endpoint | Description|
 |:--- |:---|:---|
@@ -514,8 +648,7 @@ This table outlines the expected responses and potential error codes.
 ### Here is the guide for detailed sample code, requests, and responses for all other endpoints under this resource [Kurro developer's portal](https://github.com/ZamaZoe/kurro-developer-portal/wiki/kurro.api.docs).
 
 ## API Improvements
- 
- To improve this REST API, you will require to add:
+To improve this REST API, you will require to add:
 
 * Flask extensions to simplify our code.
 * Use Docker to run the API more reliably.
@@ -525,7 +658,6 @@ This table outlines the expected responses and potential error codes.
 * Add an admin panel so changing data manually is easier.
 
 # API Errors
-
 Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages for each error. Kurro also uses the JSON API specification to format its responses. That helps ensure that all responses are consistent and easy to parse.
 
 ### Examples
