@@ -248,11 +248,11 @@ POST https://api.kurro.com/store/Kurro02%Stores/item/
 ### Headers
 This table lists the header types accepted by this API
 
-|Header Name | Description | Required | Values
--- | -- | -- | --
-Bearer | Access token | Required | See Authorization section
-Content-Type | The format of the data type | Required | Array
-Accept | The format of the returned data | required | application/json
+|Header Name | Description | Required | Values|
+|:--- |:--- |:--- |:---|
+|Bearer | Access token | Required | See Authorization section|
+|Content-Type | The format of the data type | Required | Array|
+|Accept | The format of the returned data | required | application/json|
 
 ### POST or PUT Body
 Create an item in-store {Kurro Stores}
@@ -262,7 +262,7 @@ Create an item in-store {Kurro Stores}
 POST https://api.kurro.com/store/Kurro02%Stores/item/
 
 - Bearer: {access token}
-- Content-Type: Array
+- Content-Type: Object
 - Accept: Application/json
 
 ```json
@@ -741,11 +741,12 @@ POST https://api.kurro.com/register
 }
 ```
 ### Response
-|Code|Description|Links|
-|:---:|:---|:---|
-|201|Created Successfully|
+|Element|Description|Type|Notes|
+|:---|:---|:---|:---|
+|message| The returned confrimation message|string|
 
 ### Sample Response 
+### Status Code: 201 - Created Successfully
 ```json
 {
   "message": "User created successfully."
