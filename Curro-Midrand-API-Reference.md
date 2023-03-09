@@ -106,7 +106,9 @@ DELETE |/store/{id} | Delete a store, given its unique id.
 
 ###  Sample Code
 ```python
-@blp.arguments(StoreSchema)
+@blp.route("/store") # flask methodview to create a class
+class StoreList(MethodView)
+    @blp.arguments(StoreSchema)
     @blp.response(201, StoreSchema)
     def post(cls, store_data):
         store = StoreModel(**store_data)
@@ -220,6 +222,24 @@ PUT |/item/{id} | Update an item given its unique id. The item name or price can
 * Here is an example of how to add a stock of items to a store. The items must include a name, price and store id.
 * [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **POST**.        
 
+### Sample Code
+```python
+@blp.route("/item")
+class ItemList(MethodView):
+    @jwt_required(fresh=True)
+    @blp.arguments(ItemSchema)
+    @blp.response(201, ItemSchema)
+    def post(self, item_data):
+        item = ItemModel(**item_data)
+
+        try:
+            db.session.add(item)
+            db.session.commit()
+        except SQLAlchemyError:
+            abort(500, message="An error occurred while inserting the item.")
+        return item
+```
+
 ### URL 
 This is the BASE URL for Kurro Stores REST API.
 
@@ -235,11 +255,11 @@ Content-Type | The format of the data type | Required | Array
 Accept | The format of the returned data | required | application/json
 
 ### POST or PUT Body
-Create an item in-store {Kurro Midrand}
+Create an item in-store {Kurro Stores}
 
 ### Sample Request
 
-POST https://api.kurro.com/store/Kurro02%Midrand/item/
+POST https://api.kurro.com/store/Kurro02%Stores/item/
 
 - Bearer: {access token}
 - Content-Type: Array
@@ -291,6 +311,16 @@ This table list the type of parameters returned from the response body.
 * The following example shows how to retrieve a list of all items added to the store.
 * [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **GET**. 
 
+### Sample Code
+```python
+@blp.route("/item")
+class ItemList(MethodView):
+    @jwt_required()
+    @blp.response(200, ItemSchema(many=True))
+    def get(self):
+        return ItemModel.query.all()
+```
+
 ### URL 
 GET https://api.kurro.com/item
 
@@ -304,8 +334,8 @@ GET https://api.kurro.com/item
 ### Sample Request
 GET https://api.kurro.com/item
 
-Bearer: {access token}}
-Accept: application/json
+- Bearer: {access token}
+- Accept: application/json
 
 ### Response
 This table list the type of parameters returned from the response body.
@@ -345,7 +375,20 @@ This table list the type of parameters returned from the response body.
 ```
 
 ## 3. How to Retrieve an Item with A Speicific ID??
-This shows an example of how to retrieve an item in store using a its given id. 
+* This shows an example of how to retrieve an item in store using a its given id.
+* [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **GET**. 
+
+### Sample Code
+```python
+@blp.route("/item/<int:item_id>")
+class Item(MethodView):
+    @jwt_required()
+    @blp.response(200, ItemSchema)
+    def get(self, item_id):
+        item = ItemModel.query.get_or_404(item_id)
+        return item
+```
+
 ### URL 
 GET https://api.kurro.com/item/{item_id}
 where {item_id} is the ID of the item (product) in a store
@@ -427,7 +470,33 @@ DELETE |/tag/{id} | Delete a tag, which must have no associated items.
 ## Examples: 
 
 ### 1. How to Add Tags to the Store Items
-POST /store/{store_id}/tag
+POST /store/{store_id}/tag {{to fix this, add Method Https}}
+
+
+### Sample Code
+```python
+
+@blp.route("/store/<int:store_id>/tag")
+class TagsInStore(MethodView):
+    @blp.arguments(TagSchema)
+    @blp.response(201, TagSchema)
+    def post(self, tag_data, store_id):
+        if TagModel.query.filter(TagModel.store_id == store_id, TagModel.name == tag_data["name"]).first():
+            abort(400, message="A tag with that name already exists in that store.")
+
+        tag = TagModel(**tag_data, store_id=store_id)
+
+        try:
+            db.session.add(tag)
+            db.session.commit()
+        except SQLAlchemyError as e:
+            abort(
+                500,
+                message=str(e),
+            )
+
+        return tag
+```
 
 ### Path Parameters
 Name | Description
@@ -466,6 +535,26 @@ POST https:
 ### 2. How to Add Spacific Tags for Speicfic Items
 POST /item/{item_id}/tag/{tag_id}
 
+### Sample Code 
+```python
+    
+@blp.route("/item/<int:item_id>/tag/<int:tag_id>")
+class LinkTagsToItem(MethodView):
+    @blp.response(201, TagSchema)
+    def post(self, item_id, tag_id):
+        item = ItemModel.query.get_or_404(item_id)
+        tag = TagModel.query.get_or_404(tag_id)
+
+        item.tags.append(tag)
+
+        try:
+            db.session.add(item)
+            db.session.commit()
+        except SQLAlchemyError:
+            abort(500, message="An error occurred while inserting the tag.")
+
+        return tag
+```
 ### Path Parameters
 Name | Description
 -- | --
@@ -496,8 +585,20 @@ item_id *integer(path) |  
 ```
 
 ### 3. How to Retrieve Specific Tags for a Particualr Items
+
+### Sample Code 
+```python
+@blp.route("/store/<int:store_id>/tag")
+class TagsInStore(MethodView):
+    @blp.response(200, TagSchema(many=True))
+    def get(self, store_id):
+        store = StoreModel.query.get_or_404(store_id)
+        return store.tags.all()
+```
+
 ### Query Parameters
 GET/store/{store_id}/tag
+
 
 Name | Description
 -- | --
@@ -553,6 +654,33 @@ DELETE |/user/{user_id} | (dev-only) Delete a user given their ID.
 * This is an example of how to add new users to Kurro API?
 * [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: POST.
 
+### Sample Code
+```python
+@blp.route("/register")
+class UserRegister(MethodView):
+    @blp.arguments(UserRegisterSchema)
+    def post(self, user_data):
+        if UserModel.query.filter(
+            or_(
+                UserModel.username == user_data["username"],
+                UserModel.email == user_data["email"]
+            )
+        ).first():
+            abort(409, message="A user with that username or email already exists.")
+
+        user = UserModel(
+            username=user_data["username"],
+            email=user_data["email"],
+            password=pbkdf2_sha256.hash(user_data["password"]),
+        )
+        db.session.add(user)
+        db.session.commit()
+        
+        #current_app.queue.enqueue(send_user_registration_email, user.email, user.username)
+        queue.enqueue(send_user_registration_email, user.email, user.username)
+        return {"message": "User created successfully."}, 201 
+```
+
 ### URL
 POST https://api.kurro.com/register
 
@@ -591,13 +719,31 @@ POST https://api.kurro.com/register
 ### Sample Response 
 ```json
 {
-  "message": "User Succefully Created."
+  "message": "User created successfully."
 }
 ```
 ### 2.How to Retrieve Specific Users
 * This endpoint will return a list of all users in the system.
 * This is an example shows how a specific user using their unique id. 
 * [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: GET.
+
+### Sample Code
+```python
+@blp.route("/user/<int:user_id>")
+class User(MethodView):
+    """
+    This resource can be useful when testing the Flask app.
+    We may not want to expose it to public users, but for the
+    sake of demonstration in this API, it can be useful
+    when we are manipulating data regarding the users.
+    """
+
+    @blp.response(200, UserSchema)
+    def get(self, user_id):
+        user = UserModel.query.get_or_404(user_id)
+        return user
+```
+
 ### URL 
 GET https://api.kurro.com/user/{user_id}
 
