@@ -470,12 +470,11 @@ DELETE |/tag/{id} | Delete a tag, which must have no associated items.
 ## Examples: 
 
 ### 1. How to Add Tags to the Store Items
-POST /store/{store_id}/tag {{to fix this, add Method Https}}
-
+* Here is an example of how to add tags to items stocked in a store. 
+* [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **POST**.       
 
 ### Sample Code
 ```python
-
 @blp.route("/store/<int:store_id>/tag")
 class TagsInStore(MethodView):
     @blp.arguments(TagSchema)
@@ -497,16 +496,31 @@ class TagsInStore(MethodView):
 
         return tag
 ```
+### URL
+POST https://api.kurro.com/store/{store_id}/tag 
 
-### Path Parameters
-Name | Description
--- | --
-store_id *integer(path) |  
+### Headers
+|Header Name|Description|Required|Values|
+|:---|:---|:---|:---|
+|Bearer|Access token|Required|See Authorization section|
+|Content-Type|The format of the data type|Required|Object|
+|Accept|The format of the returned data|required|application/json|
+
 
 ### Request body Required
+Add tag to stocked items in store
 
-Sample Request
-POST https: 
+#### Path Parameters
+Name | Description|Required|
+|:--- |:---|:---|
+|store_id| integer|required|  
+
+### Sample Request
+POST https://api.kurro.com/store/{store_id}/tag 
+
+- Bearer: {access token}
+- Content-Type: Object
+- Accept: Application/json
 
 ```json
 {
@@ -514,7 +528,22 @@ POST https:
   "store_id": 0
 }
 ```
+
+### Response
+|Element|Description|Type|Notes|
+|:---|:---|:---|:---|
+|items| The list of items in a store|Array|
+|name|The item name|string|indentation under items|
+|id| The item unique id| integer|indentation under items|
+|price|The item price|number|indentation under items|
+|store| The store which the items belong|object|second level|
+|name| The store name|stirng|indentation under store|
+|id| The store id which the items belong|integer|indentation under store|
+|name| The store tag name|string|
+|id|The store tag id|integer|
+
 ### Sample Response
+##### Status Code: 201 - Successfully Created
 ```json
 {
   "items": [
