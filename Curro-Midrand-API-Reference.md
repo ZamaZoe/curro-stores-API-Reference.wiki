@@ -39,10 +39,7 @@ POST https://api.kurro.com/login
  }
 ``` 
 ### Sample Response
-|Code | Description | Notes|
-|:---: |:---:|:---:|
-
-200 | OK |Success|  
+### Status Code - 200 OK Success
 
 ```json 
 {
