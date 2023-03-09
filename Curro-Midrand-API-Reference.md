@@ -506,7 +506,6 @@ POST https://api.kurro.com/store/{store_id}/tag
 |Content-Type|The format of the data type|Required|Object|
 |Accept|The format of the returned data|required|application/json|
 
-
 ### Request body Required
 Add tag to stocked items in store
 
@@ -562,7 +561,8 @@ POST https://api.kurro.com/store/{store_id}/tag
 }
 ```
 ### 2. How to Add Spacific Tags for Speicfic Items
-POST /item/{item_id}/tag/{tag_id}
+* Here is an example of how to add  specific tags for specific items stocked in a store. {Revise this!}
+* [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **POST**.      
 
 ### Sample Code 
 ```python
@@ -584,16 +584,47 @@ class LinkTagsToItem(MethodView):
 
         return tag
 ```
+### URL
+POST https://api.kurro.com/item/{item_id}/tag/{tag_id}
+
+### Headers
+|Header Name|Description|Required|Values|
+|:---|:---|:---|:---|
+|Bearer|Access token|Required|See Authorization section|
+|Content-Type|The format of the data type|Required|Object|
+|Accept|The format of the returned data|required|application/json|
+
+### Request body 
+Not required
+
+### Sample Request
+POST https://api.kurro.com/item/{item_id}/tag/{tag_id}
+
+- Bearer: {access token}
+- Content-Type: Object/path{verify this please!}
+- Accept: Application/json
+
 ### Path Parameters
-Name | Description
--- | --
-tag_id *integer(path) |  
-item_id *integer(path) |  
+Name | Description|Reuired|
+|:---|:---|:---|:---|
+|tag_id|integer|required|  
+|item_id|integer|required| 
+
+### Response
+|Element|Description|Type|Notes|
+|:---|:---|:---|:---|
+|items| The list of items in a store|Array|
+|name|The item name|string|indentation under items|
+|id| The item unique id| integer|indentation under items|
+|price|The item price|number|indentation under items|
+|store| The store which the items belong|object|second level|
+|name| The store name|stirng|indentation under store|
+|id| The store id which the items belong|integer|indentation under store|
+|name| The store tag name|string|
+|id|The store tag id|integer|
 
 ### Sample Response
-|Code|Description|
-|:---|:---|
-201 | Created
+### Status Code: 201 - Created Successfully
 
 ```json
 {
