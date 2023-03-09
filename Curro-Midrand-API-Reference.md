@@ -39,7 +39,7 @@ POST https://api.kurro.com/login
  }
 ``` 
 ### Sample Response
-### Status Code - 200 OK Success
+#### Status Code - 200 OK Success
 
 ```json 
 {
