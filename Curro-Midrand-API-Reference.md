@@ -58,6 +58,18 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 ### Conclusion
 Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All API calls must include an access token in the request header. The upcoming version of this API will use an API key for authentication and authorization.
 
+# Overview of Kurro Objects and Fields
+## Kurro REST API Objects
+The Kurro REST API uses the SQLAlchemy to create a database model and objects representing the data stored in the database. The SQLAlchemy ORM Library also helps map Python classes to database tables and columns and turns Python objects of those classes into specific rows.
+
+The Kurro objects are then used to create endpoints that allow clients to interact with the stored data, query the database, and return the results in a format that a client application can consume. Users can also use these objects to create new records, update existing records, and delete records; they play a significant role in creating authentication and authorization mechanisms to ensure that only official users can access the data.
+
+The phrase records in Kurro API refer to either stores, items, tags, or users.
+
+## Kurro REST API Objects Methods
+
+REST API objects methods The REST API objects methods are the methods used to interact with the objects in a REST API. These methods include GET, POST, PUT, PATCH, and DELETE. GET is used to retrieve data from the server, POST is used to create new objects, PUT is
+
 # Kurro Core Resources
 A resource in the Kurro REST API is an endpoint you can configure with parameters, enabling you to perform CRUD operations with objects and use them in policy rules. Requests to the endpoints result in responses containing information in either JSON (default) or XML format.
 
@@ -83,8 +95,6 @@ Endpoint Status|Description|
 
 ## Kurro API Resources & Endpoints
 This section presents a detailed list of supported resources and endpoints; an overview of objects, fields, and headers that this API accepts.
-
-## Overview of Kurro Objects and Fields
 
 ## Kurro Stores REST API Headers 
 Kurro Stores REST API headers will vary based on the type of request. Usually, the headers comprise the list mentioned below: 
