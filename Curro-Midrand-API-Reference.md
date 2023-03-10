@@ -59,16 +59,19 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All API calls must include an access token in the request header. The upcoming version of this API will use an API key for authentication and authorization.
 
 # Kurro Core Resources
+A resource in the Kurro REST API is an endpoint you can configure with parameters, enabling you to perform CRUD operations with objects and use them in policy rules. Requests to the endpoints result in responses containing information in either JSON (default) or XML format.
+
 The core resources of the Kurro Stores REST API comprise the following list:
 
 * Stores
+
 * Items
+
 * Tags
+
 * Users
 
-These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers.
-
-Some endpoints in these resources will require authentication depending on your account status. The paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has one or two lock icons next to the operation method.
+These resources provide the foundation for the API and allow users to access and manipulate data related to stores, products, and customers. Some endpoints in these resources will require authentication depending on your account status; the paying clients can access specifically allocated endpoints, while free users may not. The endpoint that requires authentication has one or two lock icons next to the operation method.
 
 ### The following table lists the meaning of the locks:
 
@@ -81,7 +84,7 @@ Endpoint Status|Description|
 ## Kurro API Resources & Endpoints
 This section presents a detailed list of supported resources and endpoints; an overview of objects, fields, and headers that this API accepts.
 
-## Overview of Kurro Objects and Fields_
+## Overview of Kurro Objects and Fields
 
 ## Kurro Stores REST API Headers 
 Kurro Stores REST API headers will vary based on the type of request. Usually, the headers comprise the list mentioned below: 
@@ -103,6 +106,7 @@ DELETE |/store/{id} | Delete a store, given its unique id.
 ## Example: 
 ### How to Add Stores
 * This is an example of how to add stores to a web application, each with a name and a list of stocked items.
+* This demonstrate the request and the response structure
 * [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **POST**.
 
 ###  Sample Code
