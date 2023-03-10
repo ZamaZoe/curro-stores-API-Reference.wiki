@@ -606,8 +606,8 @@ POST https://api.kurro.com/item/{item_id}/tag/{tag_id}
 - Accept: Application/json
 
 ### Path Parameters
-Name | Description|Reuired|
-|:---|:---|:---|:---|
+Name | Description|Required|
+|:---|:---|:---|
 |tag_id|integer|required|  
 |item_id|integer|required| 
 
@@ -646,6 +646,8 @@ Name | Description|Reuired|
 ```
 
 ### 3. How to Retrieve Specific Tags for a Particualr Items
+* This shows an example of how to retrieve specific tags for particular items.
+* [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **GET**. 
 
 ### Sample Code 
 ```python
@@ -657,13 +659,34 @@ class TagsInStore(MethodView):
         return store.tags.all()
 ```
 
+### URL
+GET https://api.kurro.com/store/{store_id}/tag
+where {store_id} is the ID of the store
+
 ### Query Parameters
-GET/store/{store_id}/tag
-
-
 Name | Description
--- | --
-store_id *integer(path) |  
+|:---|:---|
+|store_id|integer(path){double check this part of path/query| 
+
+### Headers
+|Header Name|Description|Required|Values|
+|:---|:---|:---|:---|
+|Bearer|Access Token|Required|See authentication section|
+|Accept|The format of the returned data|Optional|application/json, application/xml, the default is application/json|
+
+### Response
+|Element|Description|Type|Notes|
+|:---|:---|:---|:---|
+|items| The list of items in a store|Array|
+|name|The item name|string|indentation under items|
+|id| The item unique id| integer|indentation under items|
+|price|The item price|number|indentation under items|
+|store| The store which the items belong|object|second level|
+|name| The store name|stirng|indentation under store|
+|id| The store id which the items belong|integer|indentation under store|
+|name| The store tag name|string|
+|id|The store tag id|integer|
+ 
 
 ### Response
 ```json
