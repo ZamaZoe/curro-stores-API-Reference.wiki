@@ -561,7 +561,7 @@ POST https://api.kurro.com/store/{store_id}/tag
   "id": 0
 }
 ```
-### 2. How to Add Spacific Tags for Speicfic Items
+### 2. How to Add Specific Tags for Specific Items
 * Here is an example of how to add  specific tags for specific items stocked in a store. {Revise this!}
 * [HTTPS](https://en.wikipedia.org/wiki/HTTPS) Method/Operation: **POST**.      
 
@@ -688,7 +688,8 @@ Name | Description
 |id|The store tag id|integer|
  
 
-### Response
+### Sample Response
+##### Status Code: 201 - Successfully Created
 ```json
 [
   {
@@ -714,8 +715,8 @@ This table outlines the expected responses and potential error codes.
 |Code|Description|Notes|
 |:---:|:---|:---|
 |200|OK|Successful|
-|201|OK|User Successful Created|
-|409|Conflict|User with that name already exists|
+|201|OK|Tag Successful Created|
+|409|Conflict|store or item with that tag name already exists|
 |405|Method Not Allowed|
 |422|Unproccessable Entity|
 
@@ -914,7 +915,7 @@ Status codes in the 2xx range indicate success or successfully created. In contr
 
 ## Kurro API HTTP status Codes
 
-#### **HTTP Status Code Summary**
+#### **HTTP Status Code Summary** Fix this not correct!
 
 |Code|Status|Description|
 |:---:|:---|:---|
