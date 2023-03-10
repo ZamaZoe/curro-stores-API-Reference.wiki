@@ -81,10 +81,14 @@ Endpoint Status|Description|
 ## Kurro API Resources & Endpoints
 This section presents a detailed list of supported resources and endpoints; an overview of objects, fields, and headers that this API accepts.
 
-## Overview of Kurro Objects and Fields
+## Overview of Kurro Objects and Fields_
 
-## Kurro Headers
+## Kurro Stores REST API Headers 
+Kurro Stores REST API headers will vary based on the type of request. Usually, the headers comprise the list mentioned below: 
 
+* Content-Type: The type of content being sent in the request. 
+* Authorization: The authentication credentials for the user making the 
+* Accept: The type of response expected from the server.
 
 ## Resources - Stores
 The store resource allows clients to perform all significant CRUD operations. The following table lists each endpoint's method and the base URL and provides a brief description. In each case, the URI for the resource follows the base URI, https://api.kurro.com/.
