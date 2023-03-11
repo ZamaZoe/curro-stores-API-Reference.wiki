@@ -60,11 +60,9 @@ Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/H
 
 # Overview of Kurro Objects and Fields
 ## Kurro REST API Objects
-The Kurro REST API uses the SQLAlchemy to create a database model and objects representing the data stored in the database. The SQLAlchemy ORM Library also helps map Python classes to database tables and columns and turns Python objects of those classes into specific rows.
+The Kurro REST API uses the SQLAlchemy ORM Library to create database models and objects representing the data stored in the database. The SQLALchemy models help map the Python classes to database tables and columns and turn the Python objects of those classes into specific rows.
 
-The Kurro objects are then used to create endpoints that allow clients to interact with the stored data, query the database, and return the results in a format that a client application can consume. Users can also use these objects to create new records, update existing records, and delete records; they play a significant role in creating authentication and authorization mechanisms to ensure that only official users can access the data.
-
-The phrase records in Kurro API refer to either stores, items, tags, or users.
+The Python objects are then used to create Kurro resources and endpoints that enable interactions with the stored data, thus allowing developers to query the database efficiently and return the results in a format that a client application can consume; create new records, read, update existing records, and delete data from the database; create authentication and authorization mechanisms to ensure only official users can access the data.
 
 ## Kurro REST API Objects Methods
 
