@@ -70,6 +70,49 @@ The phrase records in Kurro API refer to either stores, items, tags, or users.
 
 REST API objects methods The REST API objects methods are the methods used to interact with the objects in a REST API. These methods include GET, POST, PUT, PATCH, and DELETE. GET is used to retrieve data from the server, POST is used to create new objects, PUT is
 
+### REST API class
+
+A REST API class is a class that provides a set of methods for creating, retrieving, updating, and deleting data from a web service. It is typically used to access and manipulate data from a web service, such as a web application or a mobile application. The class typically provides methods for making HTTP requests, such as GET, POST, PUT, and DELETE, as well as methods for parsing and manipulating the data returned from the web service. 
+
+REST API classes are often used in conjunction with other classes, such as a database class, to provide a complete solution for accessing and manipulating data from a web service. 
+
+### REST API  MethodView class
+
+A REST API MethodView class is a class that is used to create a view for a REST API. It is a subclass of the Flask MethodView class and provides a way to define the methods that will be used to handle requests for a particular endpoint. The class provides methods for handling GET,  POST, PUT, and DELETE requests, as well as other methods for customizing the response. It also provides a way to define the parameters that will be used to process the request. The class can be used to create a view for a single endpoint or multiple endpoints.
+
+### REST API   Blueprints
+
+1. Authentication
+
+Endpoint: /auth
+
+Method: POST
+
+Request Body:
+
+````{````
+  ````"username": "username",````
+  ````"password": "password"````
+````}````
+
+Response:
+
+``{``
+  ``"token": "token"``
+``}``
+
+### Marshmallow schemas
+
+Marshmallow schemas are Python objects used to define the fields of a data structure, such as a JSON object. They are used to validate data, serialize and deserialize data, and generate documentation. Marshmallow schemas are typically used in web applications to define the structure of data  that is sent to and from the server. 
+
+Decorating responses with Flask-Smorest
+We can use marshmallow schemas for serialization when we respond to a client. To do so, we need to tell Flask-Smorest what Schema to use when responding.
+
+This will do a few things:
+
+Update your documentation to show what data and status code will be returned by the endpoint.
+Pass any data your endpoint returns through the marshmallow schema, casting data types and removing data that isn't in the schema.
+
 # Kurro Core Resources
 A resource in the Kurro REST API is an endpoint you can configure with parameters, enabling you to perform CRUD operations with objects and use them in policy rules. Requests to the endpoints result in responses containing information in either JSON (default) or XML format.
 
