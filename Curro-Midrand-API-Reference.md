@@ -86,7 +86,18 @@ Our API uses the MethodView class to define the methods for handling HTTP reques
 |PUT|updates existing data|
 |DELETE|removes data|
 
-### Sample Code for MethodView and Blueprint Structure
+## Schemas
+Marshmallow schemas are Python objects used to define the fields of a data structure, such as a JSON object. They are used to validate data, serialize and deserialize data, and generate documentation. Marshmallow schemas are typically used in web applications to define the structure of data  that is sent to and from the server. 
+
+Decorating responses with Flask-Smorest
+We can use marshmallow schemas for serialization when we respond to a client. To do so, we need to tell Flask-Smorest what Schema to use when responding.
+
+This will do a few things:
+
+Update your documentation to show what data and status code will be returned by the endpoint.
+Pass any data your endpoint returns through the marshmallow schema, casting data types and removing data that isn't in the schema.
+
+### Sample Code for MethodView, Blueprint Structure and Schemas
 This sample code shows the Methodview class with two endpoints?? 
 ```python
 @blp.route("/store") # flask methodview to create a class
@@ -111,17 +122,6 @@ class StoreList(MethodView):
                 abort(500, message="An error occurred creating the store.")
         return store
 ```
-
-## Schemas
-Marshmallow schemas are Python objects used to define the fields of a data structure, such as a JSON object. They are used to validate data, serialize and deserialize data, and generate documentation. Marshmallow schemas are typically used in web applications to define the structure of data  that is sent to and from the server. 
-
-Decorating responses with Flask-Smorest
-We can use marshmallow schemas for serialization when we respond to a client. To do so, we need to tell Flask-Smorest what Schema to use when responding.
-
-This will do a few things:
-
-Update your documentation to show what data and status code will be returned by the endpoint.
-Pass any data your endpoint returns through the marshmallow schema, casting data types and removing data that isn't in the schema.
 
 ## Primitive Fields
 
