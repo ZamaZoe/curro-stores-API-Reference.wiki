@@ -58,14 +58,25 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 ### Conclusion
 Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All API calls must include an access token in the request header. The upcoming version of this API will use an API key for authentication and authorization.
 
-# Overview of Kurro Objects and Fields
-## Kurro REST API Objects
-The Kurro REST API uses the SQLAlchemy ORM Library to create database models and objects representing the data stored in the database. The SQLALchemy models help map the Python classes to database tables and columns and turn the Python objects of those classes into specific rows.
+# Overview: Kurro Objects and Fields
+## API Objects
+The Kurro REST API uses the SQLAlchemy ORM Library to create database models and objects representing the data stored in the database. The SQLALchemy models help map the Python classes to database tables and columns and turn the Python objects of those classes into specific rows. See the example shown below:
+ 
+### Sample Code 
+```python
+from db import db
+class StoreModel(db.Model):
+    __tablename__ = "stores"
 
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(80), unique=True, nullable=False)
+    items = db.relationship("ItemModel", back_populates="store", lazy="dynamic", cascade="all, delete")
+    tags = db.relationship("TagModel", back_populates="store", lazy="dynamic")
+```
 The Python objects are then used to create Kurro resources and endpoints that enable interactions with the stored data, thus allowing developers to query the database efficiently and return the results in a format that a client application can consume; create new records, read, update existing records, and delete data from the database; create authentication and authorization mechanisms to ensure only official users can access the data.
 
-## Kurro REST API Objects Methods
-Our API uses the MethodView class to define the methods for handling HTTP requests, such as GET, POST, PUT, PATCH, and DELETE, allowing developers to create a view for multiple endpoints. It also provides a way to define the parameters used to process the API calls and techniques for parsing and manipulating the data returned from the server by enabling customization of the response. 
+### Objects Methods
+Our API uses the MethodView class to define the methods for handling HTTP requests, such as GET, POST, PUT, PATCH, and DELETE, allowing developers to create a view for multiple endpoints. It also provides a way to define the parameters used to process the API calls and techniques for parsing and manipulating the data returned from the server by enabling customization of the response. Furthermore, this API uses Blueprints or structure......
 
 ### HTTP Request Methods
 |HTTP Method| Description|
@@ -75,36 +86,33 @@ Our API uses the MethodView class to define the methods for handling HTTP reques
 |PUT|updates existing data|
 |DELETE|removes data|
 
+### Sample Code for MethodView and Blueprint Structure
+This sample code shows the Methodview class with two endpoints?? 
+```python
+@blp.route("/store") # flask methodview to create a class
+class StoreList(MethodView):
+    @blp.response(200, StoreSchema(many=True))
+    def get(self):
+        return StoreModel.query.all()
 
+    @blp.arguments(StoreSchema)
+    @blp.response(201, StoreSchema)
+    def post(cls, store_data):
+        store = StoreModel(**store_data)
+        try:
+            db.session.add(store)
+            db.session.commit()
+        except IntegrityError:
+            abort(
+                400,
+                message="A store with that name already exists.",
+                )
+        except SQLAlchemyError:
+                abort(500, message="An error occurred creating the store.")
+        return store
+```
 
-
-
-
- 
-
-### REST API   Blueprints
-
-1. Authentication
-
-Endpoint: /auth
-
-Method: POST
-
-Request Body:
-
-````{````
-  ````"username": "username",````
-  ````"password": "password"````
-````}````
-
-Response:
-
-``{``
-  ``"token": "token"``
-``}``
-
-### Marshmallow schemas
-
+## Schemas
 Marshmallow schemas are Python objects used to define the fields of a data structure, such as a JSON object. They are used to validate data, serialize and deserialize data, and generate documentation. Marshmallow schemas are typically used in web applications to define the structure of data  that is sent to and from the server. 
 
 Decorating responses with Flask-Smorest
@@ -114,6 +122,8 @@ This will do a few things:
 
 Update your documentation to show what data and status code will be returned by the endpoint.
 Pass any data your endpoint returns through the marshmallow schema, casting data types and removing data that isn't in the schema.
+
+## Primitive Fields
 
 # Kurro Core Resources
 A resource in the Kurro REST API is an endpoint you can configure with parameters, enabling you to perform CRUD operations with objects and use them in policy rules. Requests to the endpoints result in responses containing information in either JSON (default) or XML format.
