@@ -65,18 +65,22 @@ The Kurro REST API uses the SQLAlchemy ORM Library to create database models and
 The Python objects are then used to create Kurro resources and endpoints that enable interactions with the stored data, thus allowing developers to query the database efficiently and return the results in a format that a client application can consume; create new records, read, update existing records, and delete data from the database; create authentication and authorization mechanisms to ensure only official users can access the data.
 
 ## Kurro REST API Objects Methods
+Our API uses the MethodView class to define the methods for handling HTTP requests, such as GET, POST, PUT, PATCH, and DELETE, allowing developers to create a view for multiple endpoints. It also provides a way to define the parameters used to process the API calls and techniques for parsing and manipulating the data returned from the server by enabling customization of the response. 
 
-REST API objects methods The REST API objects methods are the methods used to interact with the objects in a REST API. These methods include GET, POST, PUT, PATCH, and DELETE. GET is used to retrieve data from the server, POST is used to create new objects, PUT is
+### HTTP Request Methods
+|HTTP Method| Description|
+|:---|:---|
+|GET|  retrieves resources|
+|POST|submits new data to the server|
+|PUT|updates existing data|
+|DELETE|removes data|
 
-### REST API class
 
-A REST API class is a class that provides a set of methods for creating, retrieving, updating, and deleting data from a web service. It is typically used to access and manipulate data from a web service, such as a web application or a mobile application. The class typically provides methods for making HTTP requests, such as GET, POST, PUT, and DELETE, as well as methods for parsing and manipulating the data returned from the web service. 
 
-REST API classes are often used in conjunction with other classes, such as a database class, to provide a complete solution for accessing and manipulating data from a web service. 
 
-### REST API  MethodView class
 
-A REST API MethodView class is a class that is used to create a view for a REST API. It is a subclass of the Flask MethodView class and provides a way to define the methods that will be used to handle requests for a particular endpoint. The class provides methods for handling GET,  POST, PUT, and DELETE requests, as well as other methods for customizing the response. It also provides a way to define the parameters that will be used to process the request. The class can be used to create a view for a single endpoint or multiple endpoints.
+
+ 
 
 ### REST API   Blueprints
 
