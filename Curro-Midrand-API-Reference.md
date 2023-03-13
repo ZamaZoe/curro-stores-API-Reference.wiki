@@ -1,5 +1,5 @@
 # Introduction
-Kurro API enables developers to quickly and efficiently build powerful **store-related applications** using well-defined **resources** and **parameters**, providing an easy-to-use interface for performing all significant CRUD operations. It uses a simplified version of the Representational State Transfer ([REST](https://en.wikipedia.org/wiki/Representational_state_transfer)) architecture to allow for easy integration with other applications and services. Accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies, returns [JSON-encoded](http://www.json.org/) responses, and uses standard HTTP response codes.
+Kurro API (****Flask with Python****) enables developers to quickly and efficiently build powerful **store-related applications** using well-defined **resources** and **parameters**, providing an easy-to-use interface for performing all significant CRUD operations. It uses a simplified version of the Representational State Transfer ([REST](https://en.wikipedia.org/wiki/Representational_state_transfer)) architecture to allow for easy integration with other applications and services. Accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies, returns [JSON-encoded](http://www.json.org/) responses, and uses standard HTTP response codes.
 
 Kurro API also provides [authentication](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs), authorization, and encryption tools, ensuring that data is secure and access is restricted to authenticated users only. It also offers robust logging capabilities for tracking API usage and performance. These features make Kurro API an excellent choice for developers looking to quickly and easily build store-related applications.
 
@@ -62,7 +62,7 @@ Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/H
 ## API Objects
 The Kurro REST API uses the SQLAlchemy ORM Library to create database models and objects representing the data stored in the database. The SQLALchemy models help map the Python classes to database tables and columns and turn the Python objects of those classes into specific rows. See the example shown below:
  
-### Sample Code 
+### Sample Code - SQLAlchemy Models
 ```python
 from db import db
 class StoreModel(db.Model):
@@ -73,12 +73,13 @@ class StoreModel(db.Model):
     items = db.relationship("ItemModel", back_populates="store", lazy="dynamic", cascade="all, delete")
     tags = db.relationship("TagModel", back_populates="store", lazy="dynamic")
 ```
-The Python objects are then used to create Kurro resources and endpoints that enable interactions with the stored data, thus allowing developers to query the database efficiently and return the results in a format that a client application can consume; create new records, read, update existing records, and delete data from the database; create authentication and authorization mechanisms to ensure only official users can access the data.
+The Python objects are then used to create [Kurro resources](https://github.com/ZamaZoe/curro-stores-API-Reference/wiki/Curro-Midrand-API-Reference/_edit#kurro-core-resources)  and endpoints that enable interactions with the stored data, thus allowing developers to query the database efficiently and return the results in a format that a client application can consume; create new records, read, update existing records, and delete data from the database; create authentication and authorization mechanisms to ensure only users can access the data.
 
 ### Objects Methods
-Our API uses the MethodView class to define the methods for handling HTTP requests, such as GET, POST, PUT, PATCH, and DELETE, allowing developers to create a view for multiple endpoints. It also provides a way to define the parameters used to process the API calls and techniques for parsing and manipulating the data returned from the server by enabling customization of the response. Furthermore, this API uses Blueprints or structure......
-
+Our API uses the Flask-Smorest MethodView class and Blueprints to define the methods for handling HTTP requests, such as GET, POST, PUT, PATCH, and DELETE, allowing developers to create a view for multiple endpoints; by transforming the API into small segments. These methods also provide a way to define the parameters needed to process the API calls and techniques for parsing, manipulating, and customization of the data returned from the server.   
 ### HTTP Request Methods
+This describe the HTTPS Objects methods used by the Kurro API. 
+
 |HTTP Method| Description|
 |:---|:---|
 |GET|  retrieves resources|
@@ -86,6 +87,23 @@ Our API uses the MethodView class to define the methods for handling HTTP reques
 |PUT|updates existing data|
 |DELETE|removes data|
 
+### Sample Code - Flask-Smorest and Blueprints 
+```python
+blp = Blueprint("stores", __name__, description="Operations on stores") # Blueprint issued to divide the api into small segments.
+
+@blp.route("/store/<int:store_id>")
+class Store(MethodView):
+    @blp.response(200, StoreSchema)
+    def get(self, store_id):
+        store = StoreModel.query.get_or_404(store_id)
+        return store
+
+    def delete(self, store_id):
+        store = StoreModel.query.get_or_404(store_id)
+        db.session.delete(store)
+        db.session.commit()
+        return {"message": "Store deleted"}, 200
+```
 ## Schemas
 Marshmallow schemas are Python objects used to define the fields of a data structure, such as a JSON object. They are used to validate data, serialize and deserialize data, and generate documentation. Marshmallow schemas are typically used in web applications to define the structure of data  that is sent to and from the server. 
 
@@ -96,32 +114,6 @@ This will do a few things:
 
 Update your documentation to show what data and status code will be returned by the endpoint.
 Pass any data your endpoint returns through the marshmallow schema, casting data types and removing data that isn't in the schema.
-
-### Sample Code for MethodView, Blueprint Structure and Schemas
-This sample code shows the Methodview class with two endpoints?? 
-```python
-@blp.route("/store") # flask methodview to create a class
-class StoreList(MethodView):
-    @blp.response(200, StoreSchema(many=True))
-    def get(self):
-        return StoreModel.query.all()
-
-    @blp.arguments(StoreSchema)
-    @blp.response(201, StoreSchema)
-    def post(cls, store_data):
-        store = StoreModel(**store_data)
-        try:
-            db.session.add(store)
-            db.session.commit()
-        except IntegrityError:
-            abort(
-                400,
-                message="A store with that name already exists.",
-                )
-        except SQLAlchemyError:
-                abort(500, message="An error occurred creating the store.")
-        return store
-```
 
 ## Primitive Fields
 
