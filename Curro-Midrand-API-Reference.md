@@ -106,7 +106,19 @@ class Store(MethodView):
         return {"message": "Store deleted"}, 200
 ```
 # Kurro API Data and Field Types
-The Kurro API uses Marshmallow schemas (Python Marshmallow library) to define the fields of the data structure, validate, serialize, and deserialize data and generate documentation, ensuring that data sent to and from the server meets specific criteria.  
+## Field Types
+The Kurro API uses Marshmallow schemas (Python Marshmallow library) to define the fields of the data structure, validate, serialize, and deserialize data and generate documentation, ensuring that data sent to and from the server meets specific criteria. The schema maps each field of the data to a corresponding Python data type, and defines how the data should be converted between the two formats.  It is often used in web development frameworks to map incoming data from a request to a Python object and to convert Python objects to JSON or other formats for the response. 
+
+To map a marshmallow schema to a particular endpoint, you can use a web framework such as Flask or Django. In Flask, for example, you can create a route that accepts data from a request and validates it against a marshmallow schema. Here's an example:
+
+
+
+## Data Types
+By default the Kurro API returns data in a JSON (JavaScript Object Notation) format, but you can return anything that can be represented as text (e.g. XML, HTML, YAML, plain text, or almost anything else). When you return a Python dictionary in a Flask route, Flask automatically serializes it to JSON (JavaScript Object Notation) format and sets the response content type to "application/json".
+
+
+
+
 
 ## Primitive Fields
 
