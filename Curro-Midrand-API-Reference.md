@@ -1,11 +1,11 @@
 # Introduction
 Kurro API (****Flask with Python****) enables developers to quickly and efficiently build powerful **store-related applications** using well-defined **resources** and **parameters**, providing an easy-to-use interface for performing all significant CRUD operations. It uses a simplified version of the Representational State Transfer ([REST](https://en.wikipedia.org/wiki/Representational_state_transfer)) architecture to allow for easy integration with other applications and services. Accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies, returns [JSON-encoded](http://www.json.org/) responses, and uses standard HTTP response codes.
 
-Kurro API also provides [authentication](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs), authorization, and encryption tools, ensuring that data is secure and access is restricted to authenticated users only. It also offers robust logging capabilities for tracking API usage and performance. These features make Kurro API an excellent choice for developers looking to quickly and easily build store-related applications.
+Kurro API also provides [authentication](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/JWTs), authorization, and encryption tools, ensuring that data is secure and restricts access to authenticated users only. It also offers robust logging capabilities for tracking API usage and performance. These features make Kurro API an excellent choice for developers seeking to quickly and easily build store-related applications.
 
-Clients can use this API in production mode to access live data and services. The [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) obtained to authenticate the requests determines whether the request is in development or production mode.
+Clients can use this API in production mode to access live data and services. The [access token](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/access-token) acquired to authenticate the requests determines whether the request is in development or production mode.
 
-For general documentation on the latest version of the Kurro API, please visit our developer portal at [Kurro developer's portal](developers.kurro.com). The portal contains comprehensive documentation on the API and its features and endpoints. Additionally, tutorials and sample codes are available to help you get started.
+For general documentation on the latest version of the Kurro API, please visit our developer portal at [Kurro developer’s portal](developers.kurro.com). The portal contains comprehensive documentation on the API and its features and endpoints. Likewise, tutorials and sample codes are available to help you get started.
 
 # How to Access Kurro API
 To interact with the API, you must generate an access token using the secret key from the Kurro dashboard. Once you have the access token, you can make API calls to the Kurro API.  
@@ -73,7 +73,7 @@ class StoreModel(db.Model):
     items = db.relationship("ItemModel", back_populates="store", lazy="dynamic", cascade="all, delete")
     tags = db.relationship("TagModel", back_populates="store", lazy="dynamic")
 ```
-The Python objects are then used to create [Kurro resources](https://github.com/ZamaZoe/curro-stores-API-Reference/wiki/Curro-Midrand-API-Reference/_edit#kurro-core-resources)  and endpoints that enable interactions with the stored data, thus allowing developers to query the database efficiently and return the results in a format that a client application can consume; create new records, read, update existing records, and delete data from the database; create authentication and authorization mechanisms to ensure only users can access the data.
+The Python objects are then used to create [Kurro resources](https://github.com/ZamaZoe/curro-stores-API-Reference/wiki/Curro-Midrand-API-Reference/_edit#kurro-core-resources)  and endpoints that enable interactions with the stored data, thus allowing developers to query the database efficiently and return the results in a format that a client application can consume; create new records, read, update existing records, and delete data from the database; create authentication and authorization mechanisms to ensure only **officially** users can access the data.
 
 ### Objects Methods
 Our API uses the Flask-Smorest MethodView class and Blueprints to define the methods for handling HTTP requests, such as GET, POST, PUT, PATCH, and DELETE, allowing developers to create a view for multiple endpoints; by transforming the API into small segments. These methods also provide a way to define the parameters needed to process the API calls and techniques for parsing, manipulating, and customization of the data returned from the server.   
@@ -109,6 +109,8 @@ class Store(MethodView):
 ### Field Types
 The Kurro API uses Marshmallow schemas (Python Marshmallow library) to define the fields of the data structure, validate, serialize, and deserialize data and generate documentation, ensuring that data sent to and from the server meets specific criteria. The schema maps each field of the data to a corresponding Python data type, and defines how the data should be converted between the two formats; for an example, maps incoming data from a request to a Python object and to convert Python objects to JSON or other formats for the response. 
 
+### Primitive Fields
+
 ### Here's an example:
 
 
@@ -117,9 +119,6 @@ By default the Kurro API returns data in a JSON (JavaScript Object Notation) for
 
 
 
-
-
-## Primitive Fields
 
 # Kurro Core Resources
 A resource in the Kurro REST API is an endpoint you can configure with parameters, enabling you to perform CRUD operations with objects and use them in policy rules. Requests to the endpoints result in responses containing information in either JSON (default) or XML format.
