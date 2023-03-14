@@ -106,18 +106,32 @@ class Store(MethodView):
         return {"message": "Store deleted"}, 200
 ```
 ## Kurro API Data and Field Types
-### Field Types
+### Primitive Data Types
+Kurro primitive fields(data types) assists developers in creating effecient and reliable APIs that can handle a range of requests and responses, they also a play a significant role in creating models such as SQLAlchemy models and structures for storing data and creating endpoints for users to interact with the API.
+ 
+When working with Kurro Flask REST API primitive fields, it is important to ensure that the correct types of data are used in requests and responses. If incorrect types of data are used, it can lead to errors and unexpected behaviors in the API. Additionally, it is important to validate user input to ensure that the data is valid and can be used by the API. Below is the table showing primitives data types used in a Kurro API: 
+
+|Value| Description|
+|:---|:---|
+|Integer|An integer field, which stores numerical values.|
+|String| A basic string field, which can be of any length.|
+|Float|A floating point field, which stores decimal values.|
+|List|A list field, which can contain multiple values.|
+|Nested|a complex data structure that contains one or more primitive fields, as well as other nested data types.|
+
+### Schemas
 The Kurro API uses Marshmallow schemas (Python Marshmallow library) to define the fields of the data structure, validate, serialize, and deserialize data and generate documentation, ensuring that data sent to and from the server meets specific criteria. The schema maps each field of the data to a corresponding Python data type, and defines how the data should be converted between the two formats; for an example, maps incoming data from a request to a Python object and to convert Python objects to JSON or other formats for the response. 
 
-### Primitive Fields
-
-### Here's an example:
-
+### Here's an example: 
+```python
+class PlainItemSchema(Schema): # define the fields behviour
+    id = fields.Int(dump_only=True)
+    name = fields.Str(required=True)
+    price = fields.Float(required=True)
+```
 
 ### Data Types
 By default the Kurro API returns data in a JSON (JavaScript Object Notation) format, but you can return anything that can be represented as text (e.g. XML, HTML, YAML, plain text, or almost anything else). When you return a Python dictionary in a Flask route, Flask automatically serializes it to JSON (JavaScript Object Notation) format and sets the response content type to "application/json".
-
-
 
 
 # Kurro Core Resources
