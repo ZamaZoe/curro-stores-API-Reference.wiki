@@ -90,7 +90,8 @@ This describe the HTTPS Objects methods used by the Kurro API.
 ### Sample Code - Flask-Smorest and Blueprints 
 This sample demonstrates the implementation of Flask-Smorest Blueprints and MethodView class.
 ```python
-blp = Blueprint("stores", __name__, description="Operations on stores") # Blueprint issued to divide the api into small segments.
+blp = Blueprint("stores", __name__, description="Operations on stores")
+# Blueprint issued to divide the api into small segments.
 
 @blp.route("/store/<int:store_id>")
 class Store(MethodView):
