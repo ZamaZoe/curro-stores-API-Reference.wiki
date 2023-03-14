@@ -129,6 +129,21 @@ class PlainItemSchema(Schema): # define the fields behviour
     name = fields.Str(required=True)
     price = fields.Float(required=True)
 ```
+### Field Types
+Kurro has also define field that are used in the API: 
+|Field Type|Description|
+|:---|:---|
+|name| The name field type is typically a string field type that is used to store a item, tag and store names|
+|price|The price field type is typically a numerical field type that is used to store the cost of a product or service. In Kurro API, price field is the float|
+|store_id|The store_id field type is typical an integer field type that is used to store the store identifiers|
+|id|The id field type is typical an integer field type that is typically used as a uniquue indentifier for each record in a databse table|
+|store| is a typical a string data type, contains the text-based information of the store name|
+|tags|tags field type can be represented as nested or a list data field type that allows users to assign one or more lables or keywords to a particular item or store|
+|items| is a typical list field type that allows users to input a list of items|
+|username| is typical a string data type field used as part of authentication|
+|password| is typical a string field data type that allows users to enter a secret combination of characters, typically used to authenticate their identity and provide access to secure content or functionality.|
+|email| An "email" field type is a string data field that allows users to enter their email address, a unique identifier used for electronic communication.|
+|message|A "message" field type is a string data field that allows users to input a text message or comment, typically in a free-form format.
 
 ### Data Types
 By default the Kurro API returns data in a JSON (JavaScript Object Notation) format, but you can return anything that can be represented as text (e.g. XML, HTML, YAML, plain text, or almost anything else). When you return a Python dictionary in a Flask route, Flask automatically serializes it to JSON (JavaScript Object Notation) format and sets the response content type to "application/json".
