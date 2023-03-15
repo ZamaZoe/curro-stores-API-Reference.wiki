@@ -117,19 +117,31 @@ When working with Kurro Flask REST API primitive fields, it is important to ensu
 |Integer|An integer field, which stores numerical values.|
 |String| A basic string field, which can be of any length.|
 |Float|A floating point field, which stores decimal values.|
+|Boolean| Represents a boolean value (True or False).|
 |List|A list field, which can contain multiple values.|
 |Nested|a complex data structure that contains one or more primitive fields, as well as other nested data types.|
 
 ### Schemas
 The Kurro API uses Marshmallow schemas (Python Marshmallow library) to define the fields of the data structure, validate, serialize, and deserialize data and generate documentation, ensuring that data sent to and from the server meets specific criteria. The schema maps each field of the data to a corresponding Python data type, and defines how the data should be converted between the two formats; for an example, maps incoming data from a request to a Python object and to convert Python objects to JSON or other formats for the response. 
 
-### Here's an example: 
+### API Field Properties
+Kurro API uses the Marshmallow schema to define field properties used to specify the structure and validation rules for the input data received in requests or output data returned in responses. Each field has a set of properties that determine how the field behaves during serialization or deserialization.
+
+### Here are Marshmallow Fields Properties Used By Kurro API:
+|Property|Description|
+|:---|:---|
+|Required| Determines whether the field is required or optional. If a required field is missing during serialization, an error is raised. If a required field is missing during deserialization, the field is set to None.|
+|Load Only|Specifies whether the field should be ignored during serialization.|
+|Dump Only| Specifies whether the field should be ignored during deserialization.|
+
+### Here's an Example:
 ```python
-class PlainItemSchema(Schema): # define the fields behviour
-    id = fields.Int(dump_only=True)
-    name = fields.Str(required=True)
-    price = fields.Float(required=True)
-```
+class ItemSchema(PlainItemSchema):
+    store_id = fields.Int(required=True, load_only=True)
+    store = fields.Nested(PlainStoreSchema(), dump_only=True)
+    tags = fields.List(fields.Nested(PlainTagSchema()), dump_only=True)
+``` 
+
 ### Field Types
 Kurro has also define field that are used in the API: 
 |Field Type|Description|
@@ -145,8 +157,6 @@ Kurro has also define field that are used in the API:
 |password| is typical a string field data type that allows users to enter a secret combination of characters, typically used to authenticate their identity and provide access to secure content or functionality.|
 |email| An "email" field type is a string data field that allows users to enter their email address, a unique identifier used for electronic communication.|
 |message|A "message" field type is a string data field that allows users to input a text message or comment, typically in a free-form format.
-
-### API Fields Properties
 
 ### Required Fields
 
