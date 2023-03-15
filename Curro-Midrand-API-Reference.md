@@ -257,6 +257,12 @@ Our client libraries can produce various errors when creating stores and items i
 
 See related guide: [Error Handling](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/Handling-Errors).
 
+# Expanding Responses
+
+# Idempotent Requests
+
+# Pagination
+
 # Kurro Core Resources
 A resource in the Kurro REST API is an endpoint you can configure with parameters, enabling you to perform CRUD operations with objects and use them in policy rules. Requests to the endpoints result in responses containing information in either JSON (default) or XML format.
 
