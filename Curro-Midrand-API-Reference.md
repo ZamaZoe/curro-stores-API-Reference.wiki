@@ -146,9 +146,6 @@ Kurro has also define field that are used in the API:
 |email| An "email" field type is a string data field that allows users to enter their email address, a unique identifier used for electronic communication.|
 |message|A "message" field type is a string data field that allows users to input a text message or comment, typically in a free-form format.
 
-### Data Types
-By default the Kurro API returns data in a JSON (JavaScript Object Notation) format, but you can return anything that can be represented as text (e.g. XML, HTML, YAML, plain text, or almost anything else). When you return a Python dictionary in a Flask route, Flask automatically serializes it to JSON (JavaScript Object Notation) format and sets the response content type to "application/json".
-
 
 # Kurro Core Resources
 A resource in the Kurro REST API is an endpoint you can configure with parameters, enabling you to perform CRUD operations with objects and use them in policy rules. Requests to the endpoints result in responses containing information in either JSON (default) or XML format.
