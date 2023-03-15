@@ -58,7 +58,7 @@ To refresh an access token, users must send a POST request to the /refresh endpo
 ### Conclusion
 Users must process all API requests over [HTTPS](https://en.wikipedia.org/wiki/HTTPS). Calls made over plain HTTP will fail. API requests without authentication will also fail. All API calls must include an access token in the request header. The upcoming version of this API will use an API key for authentication and authorization.
 
-# Overview: Kurro Objects and Fields
+# Overview of Kurro Objects and Fields
 ## API Objects
 The Kurro REST API uses the SQLAlchemy ORM Library to create database models and objects representing the data stored in the database. The SQLALchemy models help map the Python classes to database tables and columns and turn the Python objects of those classes into specific rows. See the example shown below:
  
@@ -106,7 +106,7 @@ class Store(MethodView):
         db.session.commit()
         return {"message": "Store deleted"}, 200
 ```
-## Kurro API Data and Field Types
+## Data and Field Types
 ### Primitive Data Types
 Kurro primitive fields(data types) assists developers in creating effecient and reliable APIs that can handle a range of requests and responses, they also a play a significant role in creating models such as SQLAlchemy models and structures for storing data and creating endpoints for users to interact with the API.
  
@@ -146,6 +146,81 @@ Kurro has also define field that are used in the API:
 |email| An "email" field type is a string data field that allows users to enter their email address, a unique identifier used for electronic communication.|
 |message|A "message" field type is a string data field that allows users to input a text message or comment, typically in a free-form format.
 
+### API Fields Properties
+
+### Required Fields
+
+### System Fields
+
+### Frequently Occuring Fields
+
+# API Errors
+Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages for each error. Kurro also uses the JSON API specification to format its responses. That helps ensure that all responses are consistent and easy to parse.
+
+### Examples
+
+```python
+@app.get("/store/<string:store_id>") 
+def get_store(store_id):
+   try: 
+      return stores[store_id] 
+  except KeyError: 
+                abort(404, message="Store not found.")
+```
+
+```python 
+@app.get("/item/<string:item_id>") 
+def get_item(item_id): 
+   try:
+      return items[item_id]
+  except KeyError: 
+                abort(404, message="Item not found.")
+```
+Status codes in the 2xx range indicate success or successfully created. In contrast, the 4xx indicates an error that failed because the user did not provide appropriate information for that specific request (e.g., message="A store with that name already exists.", message="Admin privilege required." etcetera). Status codes in the 5xx range indicate an error with Kurro's servers (e.g., message="An error occurred while inserting the item) - this kind of error barely occurs.
+
+## Kurro API HTTP status Codes
+
+#### **HTTP Status Code Summary** Fix this not correct!
+
+|Code|Status|Description|
+|:---:|:---|:---|
+|200|OK|success|
+|201|OK|Successfully – Created store, or an item in store.|
+|400|Bad Request| Ensure 'price', 'store_id', and 'name' are included in the JSON payload."|
+|401|Unauthorized|Here is an elaborative list of [possible 401 errors](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/API---Overview).|
+|404|Not Found|Store or Item not found.|
+|405|Method Not  allowed|Refer to the code.|
+|409|Conflict|Store not found or Item not found.|
+|422|Unprocessable Entity|A user with that username or email already exists.|
+|500|Internal Server|An error occurred while inserting the item|
+
+### Error Types
+
+|Code|Status|Description|
+|:---:|:---:|:---|
+|401|Unauthorized|- Admin privilege required.|
+|||- Invalid credentials.|
+|||- The token has been revoked,"error": "token_revoked."|
+|||- The token is not fresh, * error": fresh_token_required."|
+|||- The token has expired, "error": "token_expired."|
+|||- Signature verification failed, "error": "invalid_token."|
+|||- Request does not contain an access token, "error":"authorization_required."|
+
+### Attributes
+
+**Below is the list of possible error attributes that the Kurro API can return:**
+|Name|Type|Description|
+|:---:|:---|:---|
+|type|string|The type of error returned related to api_error, idempotency errors, and invalid request parameters.|
+|code|string|A short string indicating the error code reported such as authentication- required, email-invalid or idempotency_key_in-use.|
+|message|string|Returns an error 400 and a message telling the client what went wrong.(e.g., message="Bad request. Ensure 'price', 'store_id', and 'name' are included in the JSON payload.")|
+|param|string|If the error is parameter-specific, the parameter related to the error. For example, you can use this to display a message near the correct form field.|
+
+## Handling Errors
+
+Our client libraries can produce various errors when creating stores and items in stores, such as authentication errors, IntegrityError for when a client attempts to create a store with a name that already exists, incorrect data types, invalid parameters, and SQLAlchemyError for anything else, an existing, or an invalid query.
+
+See related guide: [Error Handling](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/Handling-Errors).
 
 # Kurro Core Resources
 A resource in the Kurro REST API is an endpoint you can configure with parameters, enabling you to perform CRUD operations with objects and use them in policy rules. Requests to the endpoints result in responses containing information in either JSON (default) or XML format.
@@ -979,75 +1054,6 @@ To improve this REST API, you will require to add:
 * Add user authentication.
 * Add item tagging.
 * Add an admin panel so changing data manually is easier.
-
-# API Errors
-Kurro uses standard HTTP response status codes to indicate the success or failure of an API request along with the abort function from Flask-Smorest, which helps with writing tailored messages for each error. Kurro also uses the JSON API specification to format its responses. That helps ensure that all responses are consistent and easy to parse.
-
-### Examples
-
-```python
-@app.get("/store/<string:store_id>") 
-def get_store(store_id):
-   try: 
-      return stores[store_id] 
-  except KeyError: 
-                abort(404, message="Store not found.")
-```
-
-```python 
-@app.get("/item/<string:item_id>") 
-def get_item(item_id): 
-   try:
-      return items[item_id]
-  except KeyError: 
-                abort(404, message="Item not found.")
-```
-Status codes in the 2xx range indicate success or successfully created. In contrast, the 4xx indicates an error that failed because the user did not provide appropriate information for that specific request (e.g., message="A store with that name already exists.", message="Admin privilege required." etcetera). Status codes in the 5xx range indicate an error with Kurro's servers (e.g., message="An error occurred while inserting the item) - this kind of error barely occurs.
-
-## Kurro API HTTP status Codes
-
-#### **HTTP Status Code Summary** Fix this not correct!
-
-|Code|Status|Description|
-|:---:|:---|:---|
-|200|OK|success|
-|201|OK|Successfully – Created store, or an item in store.|
-|400|Bad Request| Ensure 'price', 'store_id', and 'name' are included in the JSON payload."|
-|401|Unauthorized|Here is an elaborative list of [possible 401 errors](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/API---Overview).|
-|404|Not Found|Store or Item not found.|
-|405|Method Not  allowed|Refer to the code.|
-|409|Conflict|Store not found or Item not found.|
-|422|Unprocessable Entity|A user with that username or email already exists.|
-|500|Internal Server|An error occurred while inserting the item|
-
-### Error Types
-
-|Code|Status|Description|
-|:---:|:---:|:---|
-|401|Unauthorized|- Admin privilege required.|
-|||- Invalid credentials.|
-|||- The token has been revoked,"error": "token_revoked."|
-|||- The token is not fresh, * error": fresh_token_required."|
-|||- The token has expired, "error": "token_expired."|
-|||- Signature verification failed, "error": "invalid_token."|
-|||- Request does not contain an access token, "error":"authorization_required."|
-
-### Attributes
-
-**Below is the list of possible error attributes that the Kurro API can return:**
-|Name|Type|Description|
-|:---:|:---|:---|
-|type|string|The type of error returned related to api_error, idempotency errors, and invalid request parameters.|
-|code|string|A short string indicating the error code reported such as authentication- required, email-invalid or idempotency_key_in-use.|
-|message|string|Returns an error 400 and a message telling the client what went wrong.(e.g., message="Bad request. Ensure 'price', 'store_id', and 'name' are included in the JSON payload.")|
-|param|string|If the error is parameter-specific, the parameter related to the error. For example, you can use this to display a message near the correct form field.|
-
-## Handling Errors
-
-Our client libraries can produce various errors when creating stores and items in stores, such as authentication errors, IntegrityError for when a client attempts to create a store with a name that already exists, incorrect data types, invalid parameters, and SQLAlchemyError for anything else, an existing, or an invalid query.
-
-See related guide: [Error Handling](https://github.com/ZamaZoe/Kurro-dev-ops/wiki/Handling-Errors).
-
 
 
 
