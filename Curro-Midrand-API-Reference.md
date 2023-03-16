@@ -260,6 +260,8 @@ See related guide: [Error Handling](https://github.com/ZamaZoe/Kurro-dev-ops/wik
 # Expanding Responses
 
 # Idempotent Requests
+Kurro API does not explicitly handle idempotent requests; Flask_Smorest's built-in schema validation offers features that make your API endpoint design idempotent; by ensuring that requests contain all required fields, which helps in preventing accidental changes to the server state. 
+ 
 
 # Pagination
 
