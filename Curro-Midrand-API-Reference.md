@@ -262,7 +262,15 @@ See related guide: [Error Handling](https://github.com/ZamaZoe/Kurro-dev-ops/wik
 # Idempotent Requests
 Kurro API does not explicitly handle idempotent requests; Flask_Smorest's built-in schema validation process offers features that make your API endpoint design idempotent; by ensuring that requests contain all required fields, which helps in preventing accidental changes to the server state.
  
-
+Here's an Example: 
+```python
+class ItemUpdateSchema(Schema):
+    name = fields.Str()
+    price = fields.Float()
+    store_id = fields.Int()
+```
+PUT requests usually feature idempotency; hence, implementing marshmallow schemas prevents an idempotent operation where clients send the API data they want to store. If the data identifier already exists, the API updates, but if it doesn’t; then it creates it. (****Please revise this!!****)
+ 
 # Pagination
 
 # Kurro Core Resources
