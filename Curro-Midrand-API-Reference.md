@@ -272,6 +272,14 @@ class ItemUpdateSchema(Schema):
 PUT requests usually feature idempotency; hence, implementing marshmallow schemas prevents an idempotent operation where clients send the API data they want to store. If the data identifier already exists, the API updates, but if it doesn’t; then it creates it. (****Please revise this!!****)
  
 # Pagination
+|total | integer
+|:--- |:---|
+total_pages | integer
+first_page | integer
+last_page | integer
+page | integer
+previous_page | integer
+next_page | integer
 
 # Kurro Core Resources
 A resource in the Kurro REST API is an endpoint you can configure with parameters, enabling you to perform CRUD operations with objects and use them in policy rules. Requests to the endpoints result in responses containing information in either JSON (default) or XML format.
