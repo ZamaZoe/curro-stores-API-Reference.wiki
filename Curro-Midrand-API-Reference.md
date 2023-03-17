@@ -270,7 +270,10 @@ class ItemUpdateSchema(Schema):
     store_id = fields.Int()
 ```
 PUT requests usually feature idempotency; hence, implementing marshmallow schemas prevents an idempotent operation where clients send the API data they want to store. If the data identifier already exists, the API updates, but if it doesn’t; then it creates it. (****Please revise this!!****)
- 
+
+# Metadata
+
+
 # Pagination
 The API does not include definitions for pagination; the Flask_Smorest extension included in the Flask API provides Swagger-UI with built-in support for pagination, making it easier to document and test your APIs. It also uses the same marshmallow schemas you use for API validation, and some simple decorators```(@blp.repsonse)``` in your code to generate the documentation.
 
